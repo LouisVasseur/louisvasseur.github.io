@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UnifiedSpecBench (USB v1.1) — Teammate Slide Deck</title>
+  <title>UnifiedSpecBench (USB v1.3) — Teammate Slide Deck</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -65,7 +65,7 @@
     <!-- Deck Controls Bar -->
     <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">USB v1.1 Deck</span>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">USB v1.3 Deck</span>
         <span id="slide-counter" class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] font-mono tabular-nums">Slide 1 / 9</span>
       </div>
 
@@ -91,11 +91,11 @@
 
         <div class="space-y-3">
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-            UnifiedSpecBench (USB v1.1): One Clean, Leak-Free Benchmark for Molecular Spectra AI
+            UnifiedSpecBench (USB v1.3): One Clean, Leak-Free Benchmark for Molecular Spectra AI
           </h1>
           <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
             Chemists use laboratory spectra like fingerprints to identify unknown molecules in a vial.
-            <strong class="text-[var(--foreground)]">USB v1.1</strong> brings <strong class="text-[var(--foreground)]">18 major datasets</strong> across <strong class="text-[var(--foreground)]">NMR (1D, 2D &amp; Raw Waveforms), Mass Spectrometry, Real Infrared (FTIR), and Raman</strong> under one shared rulebook—so models never peek at test answers and outside comparisons are genuinely fair.
+            <strong class="text-[var(--foreground)]">USB v1.3</strong> brings <strong class="text-[var(--foreground)]">18 major datasets</strong> across <strong class="text-[var(--foreground)]">NMR (1D, 2D &amp; Raw Waveforms), Mass Spectrometry, Real Infrared (FTIR), and Raman</strong> under one shared rulebook—so models never peek at test answers and outside comparisons are genuinely fair.
           </p>
         </div>
 
@@ -113,7 +113,7 @@
           <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
             <div class="text-xs text-[var(--muted-foreground)]">Train-on-Test Overlap</div>
             <div class="text-xl sm:text-2xl font-bold font-mono mt-1 text-[var(--success)]">0.00%</div>
-            <div class="text-xs text-[var(--muted-foreground)] mt-1">10/10 automated checks pass</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">11/11 automated checks pass</div>
           </div>
           <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
             <div class="text-xs text-[var(--muted-foreground)]">SOTA Models Audited</div>
@@ -179,7 +179,7 @@
                 <div class="h-3 rounded bg-[var(--secondary)] overflow-hidden mt-1"><div class="h-full bg-[var(--error)]" style="width:59.2%"></div></div>
               </div>
               <div>
-                <div class="flex justify-between font-medium"><span>All 3 Leaks in New USB v1.1 Master Split</span><span class="font-mono font-bold text-[var(--success)]">0.0%</span></div>
+                <div class="flex justify-between font-medium"><span>All 3 Leaks in New USB v1.3 Master Split</span><span class="font-mono font-bold text-[var(--success)]">0.0%</span></div>
                 <div class="h-3 rounded bg-[var(--secondary)] overflow-hidden mt-1"><div class="h-full bg-[var(--success)]" style="width:2%"></div></div>
               </div>
             </div>
@@ -210,7 +210,7 @@
         </div>
 
         <div class="space-y-2">
-          <h2 class="text-xl sm:text-2xl font-extrabold">What USB v1.1 Is Built From: 18 Datasets Unified Into One Format</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold">What USB v1.3 Is Built From: 18 Datasets Unified Into One Format</h2>
           <p class="text-sm text-[var(--muted-foreground)]">
             Every raw format (<code>ZIP</code>, <code>LMDB</code>, <code>MSP</code>, <code>TSV</code>, <code>JSON</code>, <code>PKL</code>, <code>SDF</code>, <code>HDF5</code>, <code>Parquet</code>) is pre-cleaned into standardized tables with 3-tier molecule targets:
           </p>
@@ -346,7 +346,7 @@
         </div>
 
         <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-3">
-          <div class="text-xs font-bold">Where All 2,915,342 Unique Molecules Live in USB v1.1</div>
+          <div class="text-xs font-bold">Where All 2,915,342 Unique Molecules Live in USB v1.3</div>
           <div class="w-full h-7 rounded-lg overflow-hidden flex text-xs font-mono font-bold">
             <div class="h-full flex items-center justify-center text-white" style="width:49.4%;background:var(--chart-1)" title="Train: 1,439,810">Train 49.4%</div>
             <div class="h-full flex items-center justify-center text-white" style="width:4.5%;background:var(--chart-2)" title="Val: 85,235">Val</div>
@@ -412,7 +412,7 @@
         </div>
       </article>
 
-      <!-- SLIDE 7: VALIDATION #2 (16 SOTA MODELS) -->
+      <!-- SLIDE 7: VALIDATION #2 (26 SOTA & Reaction MODELS) -->
       <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="6">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
           <span>SLIDE 07 &bull; VALIDATION ANALYSIS #2</span>
@@ -449,21 +449,21 @@
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
               <div class="font-bold text-sm" style="color:var(--warning)">Surprise #2: Unlabeled DreaMS (GeMS_A10) &amp; MoNA Bleed</div>
               <p class="text-[var(--muted-foreground)] leading-relaxed">
-                Public <code>MoNA + MassBank</code> models saw <strong class="text-[var(--foreground)]">24.0%</strong> of MassSpecGym Test, and raw <code>GeMS_A10</code> contains <strong class="text-[var(--foreground)]">700 matching test spectra (5.3% mols)</strong>—which USB v1.1 removes via its cleaned SSL mask.
+                Public <code>MoNA + MassBank</code> models saw <strong class="text-[var(--foreground)]">24.0%</strong> of MassSpecGym Test, and raw <code>GeMS_A10</code> contains <strong class="text-[var(--foreground)]">700 matching test spectra (5.3% mols)</strong>—which USB v1.3 removes via its cleaned SSL mask.
               </p>
             </div>
 
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
               <div class="font-bold text-sm text-[var(--success)">Cleanest Blind Tests: Synthesis Papers &amp; USB Master Split</div>
               <p class="text-[var(--muted-foreground)] leading-relaxed">
-                <code>Checked-650</code> &amp; <code>NMRexp Test</code> have <strong class="text-[var(--foreground)]">&le;4%–6% overlap</strong> with every outside SOTA model—and <strong class="text-[var(--success)]">0.0% with USB v1.1 Train</strong>. Quantum/DFT <code>QM9S</code> covers only <strong class="text-[var(--foreground)]">3.64%</strong> of USB Test.
+                <code>Checked-650</code> &amp; <code>NMRexp Test</code> have <strong class="text-[var(--foreground)]">&le;4%–6% overlap</strong> with every outside SOTA model—and <strong class="text-[var(--success)]">0.0% with USB v1.3 Train</strong>. Quantum/DFT <code>QM9S</code> covers only <strong class="text-[var(--foreground)]">3.64%</strong> of USB Test.
               </p>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- SLIDE 8: 10/10 CERTIFICATION & WORKFLOWS -->
+      <!-- SLIDE 8: 11/11 CERTIFICATION & WORKFLOWS -->
       <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="7">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
           <span>SLIDE 08 &bull; VALIDATION SCORECARD &amp; TEAM ROLES</span>
@@ -471,9 +471,9 @@
         </div>
 
         <div class="space-y-2">
-          <h2 class="text-xl sm:text-2xl font-extrabold">Validation #3: 10/10 Automated Certification &amp; Who Uses Which Split</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Validation #3: 11/11 Automated Certification &amp; Who Uses Which Split</h2>
           <p class="text-sm text-[var(--muted-foreground)]">
-            Every dataset file is sealed with SHA-256 checksums (<code>74/74 OK</code>) and passes 10 independent red-team gates:
+            Every dataset file is sealed with SHA-256 checksums (<code>87/87 OK</code>) and passes 10 independent red-team gates:
           </p>
         </div>
 
@@ -523,7 +523,7 @@
         <div class="space-y-2">
           <h2 class="text-xl sm:text-2xl font-extrabold">Ready on Kuma Today: One Loader + Built-In Fair SOTA Filtering</h2>
           <p class="text-sm text-[var(--muted-foreground)]">
-            All 13 dataset domains, 16-model memorization flags, and the cleaned GeMS mask live in <code class="text-[var(--code-foreground)]">/work/team-ai/STRUCTURE-louis-august/unified_specbench_v1/</code>:
+            All 13 dataset domains, 26-model memorization flags, and the cleaned GeMS mask live in <code class="text-[var(--code-foreground)]">/work/team-ai/STRUCTURE-louis-august/unified_specbench_v1/</code>:
           </p>
         </div>
 
@@ -565,8 +565,8 @@ ssl_mask  = bench.load_gems_clean_ssl_mask()  # 23,117,249 leak-free GeMS_A10 sp
     let currentSlide = 0;
     let showAll = false;
     let s7Mode = "sc";
-    const SC_BARS = [{"name": "NMRGym Public Pool", "pct": 84.0, "col": "var(--error)"}, {"name": "NMRNet (NMRShiftDB2)", "pct": 74.67, "col": "var(--error)"}, {"name": "NMRGym Official Train", "pct": 68.0, "col": "var(--error)"}, {"name": "Spec2Mol / MoNA+MassBank", "pct": 65.33, "col": "var(--error)"}, {"name": "DiffMS 2.5M (Mass-Spec Pool!)", "pct": 56.0, "col": "var(--warning)"}, {"name": "ViBench NIST FTIR Train", "pct": 34.67, "col": "var(--chart-4)"}, {"name": "MolForge / Alberts-79k", "pct": 9.33, "col": "var(--chart-2)"}, {"name": "USB v1.1 MASTER_TRAIN (Ours)", "pct": 0.0, "col": "var(--success)"}];
-    const NIST_BARS = [{"name": "DiffMS 2.5M (Mass-Spec Pool!)", "pct": 55.47, "col": "var(--error)"}, {"name": "NMRGym Public Pool", "pct": 42.27, "col": "var(--error)"}, {"name": "NMRNet (NMRShiftDB2)", "pct": 35.25, "col": "var(--warning)"}, {"name": "NMRGym Official Train", "pct": 29.66, "col": "var(--warning)"}, {"name": "Spec2Mol / MoNA+MassBank", "pct": 23.89, "col": "var(--warning)"}, {"name": "ViBench NIST Official Train (Self-Leak!)", "pct": 15.2, "col": "var(--chart-4)"}, {"name": "ViBench QM9S IR+Raman Train", "pct": 8.44, "col": "var(--chart-2)"}, {"name": "USB v1.1 MASTER_TRAIN (Ours)", "pct": 0.0, "col": "var(--success)"}];
+    const SC_BARS = [{"name": "NMRGym Public Pool", "pct": 84.0, "col": "var(--error)"}, {"name": "NMRNet (NMRShiftDB2)", "pct": 74.67, "col": "var(--error)"}, {"name": "NMRGym Official Train", "pct": 68.0, "col": "var(--error)"}, {"name": "Spec2Mol / MoNA+MassBank", "pct": 65.33, "col": "var(--error)"}, {"name": "DiffMS 2.5M (Mass-Spec Pool!)", "pct": 56.0, "col": "var(--warning)"}, {"name": "ViBench NIST FTIR Train", "pct": 34.67, "col": "var(--chart-4)"}, {"name": "MolForge / Alberts-79k", "pct": 9.33, "col": "var(--chart-2)"}, {"name": "USB v1.3 MASTER_TRAIN (Ours)", "pct": 0.0, "col": "var(--success)"}];
+    const NIST_BARS = [{"name": "DiffMS 2.5M (Mass-Spec Pool!)", "pct": 55.47, "col": "var(--error)"}, {"name": "NMRGym Public Pool", "pct": 42.27, "col": "var(--error)"}, {"name": "NMRNet (NMRShiftDB2)", "pct": 35.25, "col": "var(--warning)"}, {"name": "NMRGym Official Train", "pct": 29.66, "col": "var(--warning)"}, {"name": "Spec2Mol / MoNA+MassBank", "pct": 23.89, "col": "var(--warning)"}, {"name": "ViBench NIST Official Train (Self-Leak!)", "pct": 15.2, "col": "var(--chart-4)"}, {"name": "ViBench QM9S IR+Raman Train", "pct": 8.44, "col": "var(--chart-2)"}, {"name": "USB v1.3 MASTER_TRAIN (Ours)", "pct": 0.0, "col": "var(--success)"}];
     const HA_BINS = {"train": [34, 546, 16383, 102035, 113618, 167700, 206668, 221943, 201922, 141661, 107246, 79122, 24729, 16213, 11454, 7420, 5208, 3641, 2986, 9281], "val": [2, 28, 526, 3555, 5168, 8415, 11881, 13787, 12950, 9318, 6902, 4677, 2514, 1591, 1150, 679, 482, 332, 235, 1043], "test": [8, 176, 2521, 14444, 23880, 38218, 50153, 54879, 50125, 38042, 28491, 19612, 8190, 5045, 3417, 2111, 1533, 1053, 876, 2728]};
 
     function updateDeckView() {
@@ -646,7 +646,7 @@ ssl_mask  = bench.load_gems_clean_ssl_mask()  # 23,117,249 leak-free GeMS_A10 sp
     updateDeckView();
   </script>
 <div style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;background:rgba(15,23,42,0.88);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;">
-  <a href="./" style="color:#93c5fd;text-decoration:none;font-weight:700;">&larr; USB Studio</a>
+  <a href="./" style="color:#93c5fd;text-decoration:none;font-weight:700;">&larr; USB Studio v1.3</a>
   <span style="color:#475569;">&bull;</span>
   <a href="slides.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Slides</a>
   <span style="color:#475569;">&bull;</span>
