@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 560" width="1260" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+<title>Experimental NMR Conditions, Multi-Vial ICL Cohorts, and GeMS/DreaMS De-contamination</title>
+<rect x="0" y="0" width="1260" height="560" fill="#f8fafc" rx="12"/>
+<text x="36" y="40" font-size="21" font-weight="700" fill="#0f172a">Experimental NMR Conditions, Multi-Vial ICL Cohorts &amp; 23.52M GeMS/DreaMS SSL Firewall</text>
+<text x="36" y="64" font-size="13" fill="#475569">Realism profile across deuterated solvents, spectrometer frequencies, k-shot ICL paper/plate cohorts, and de-contaminated GeMS_A10</text>
+<rect x="32" y="86" width="384" height="442" fill="#ffffff" stroke="#e2e8f0" rx="10"/>
+<text x="52" y="118" font-size="15" font-weight="700" fill="#0f172a">A. Experimental NMR Solvents</text>
+<text x="52" y="162" font-size="12" font-weight="600" fill="#1e293b">C6D6</text>
+<rect x="148" y="148" width="6" height="18" fill="#0284c7" rx="4"/>
+<text x="160" y="162" font-size="11.5" fill="#334155">9,411</text>
+<text x="52" y="204" font-size="12" font-weight="600" fill="#1e293b">CD2Cl2</text>
+<rect x="148" y="190" width="6" height="18" fill="#0284c7" rx="4"/>
+<text x="160" y="204" font-size="11.5" fill="#334155">11,597</text>
+<text x="52" y="246" font-size="12" font-weight="600" fill="#1e293b">CD3CN</text>
+<rect x="148" y="232" width="6" height="18" fill="#0284c7" rx="4"/>
+<text x="160" y="246" font-size="11.5" fill="#334155">6,347</text>
+<text x="52" y="288" font-size="12" font-weight="600" fill="#1e293b">CD3OD</text>
+<rect x="148" y="274" width="6" height="18" fill="#0284c7" rx="4"/>
+<text x="160" y="288" font-size="11.5" fill="#334155">27,195</text>
+<text x="52" y="330" font-size="12" font-weight="600" fill="#1e293b">CDCl3</text>
+<rect x="148" y="316" width="190" height="18" fill="#0284c7" rx="4"/>
+<text x="344" y="330" font-size="11.5" fill="#334155">1,388,122</text>
+<text x="52" y="372" font-size="12" font-weight="600" fill="#1e293b">D2O</text>
+<rect x="148" y="358" width="6" height="18" fill="#0284c7" rx="4"/>
+<text x="160" y="372" font-size="11.5" fill="#334155">13,428</text>
+<text x="52" y="414" font-size="12" font-weight="600" fill="#1e293b">DMSO-d6</text>
+<rect x="148" y="400" width="20" height="18" fill="#0284c7" rx="4"/>
+<text x="174" y="414" font-size="11.5" fill="#334155">148,884</text>
+<text x="52" y="456" font-size="12" font-weight="600" fill="#1e293b">THF-d8</text>
+<rect x="148" y="442" width="6" height="18" fill="#0284c7" rx="4"/>
+<text x="160" y="456" font-size="11.5" fill="#334155">672</text>
+<rect x="436" y="86" width="384" height="442" fill="#ffffff" stroke="#e2e8f0" rx="10"/>
+<text x="456" y="118" font-size="15" font-weight="700" fill="#0f172a">B. Spectrometer Frequency (MHz)</text>
+<text x="456" y="162" font-size="12" font-weight="600" fill="#1e293b">&lt;=100 MHz</text>
+<rect x="556" y="148" width="168" height="18" fill="#6366f1" rx="4"/>
+<text x="730" y="162" font-size="11.5" fill="#334155">449,974</text>
+<text x="456" y="198" font-size="12" font-weight="600" fill="#1e293b">200-300 MHz</text>
+<rect x="556" y="184" width="110" height="18" fill="#6366f1" rx="4"/>
+<text x="672" y="198" font-size="11.5" fill="#334155">295,175</text>
+<text x="456" y="234" font-size="12" font-weight="600" fill="#1e293b">400 MHz</text>
+<rect x="556" y="220" width="175" height="18" fill="#6366f1" rx="4"/>
+<text x="737" y="234" font-size="11.5" fill="#334155">468,608</text>
+<text x="456" y="270" font-size="12" font-weight="600" fill="#1e293b">500 MHz</text>
+<rect x="556" y="256" width="58" height="18" fill="#6366f1" rx="4"/>
+<text x="620" y="270" font-size="11.5" fill="#334155">156,440</text>
+<text x="456" y="306" font-size="12" font-weight="600" fill="#1e293b">600 MHz</text>
+<rect x="556" y="292" width="26" height="18" fill="#6366f1" rx="4"/>
+<text x="588" y="306" font-size="11.5" fill="#334155">70,833</text>
+<text x="456" y="342" font-size="12" font-weight="600" fill="#1e293b">&gt;=700 MHz</text>
+<rect x="556" y="328" width="6" height="18" fill="#6366f1" rx="4"/>
+<text x="568" y="342" font-size="11.5" fill="#334155">4,167</text>
+<rect x="454" y="376" width="348" height="136" fill="#ecfdf5" stroke="#a7f3d0" rx="8"/>
+<text x="470" y="399" font-size="12.5" font-weight="700" fill="#065f46">GeMS_A10 (23.52M) SSL Firewall &amp; Audit</text>
+<text x="470" y="421" font-size="11.5" fill="#064e3b">• Raw DreaMS vs MSG[test] cos&gt;=0.85: 4.0% (5.3% mols)</text>
+<text x="470" y="442" font-size="11.5" fill="#064e3b">• Raw DreaMS vs MSG[test] cos&gt;=0.95: 0.6% (1.1% mols)</text>
+<text x="470" y="465" font-size="11.5" font-weight="700" fill="#065f46">• USB v1.1 Quarantined (cos&gt;=0.80): 400,285</text>
+<text x="470" y="486" font-size="11.5" font-weight="700" fill="#065f46">• Clean SSL Pretrain Pool: 23,117,249</text>
+<rect x="840" y="86" width="388" height="442" fill="#ffffff" stroke="#e2e8f0" rx="10"/>
+<text x="860" y="118" font-size="15" font-weight="700" fill="#0f172a">C. Paired 1H+13C Multi-Vial ICL Cohorts</text>
+<text x="860" y="138" font-size="11.5" fill="#64748b">Split-pure DOI / PMCID / Plate episodes by vial count k</text>
+<text x="860" y="162" font-size="11.5" font-weight="700" fill="#475569">Cohort Size</text>
+<text x="1036" y="162" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">Train</text>
+<text x="1116" y="162" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="end">Val</text>
+<text x="1202" y="162" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="end">Test</text>
+<text x="860" y="180" font-size="12" font-weight="600" fill="#0f172a">k = 2 - 4 vials</text>
+<text x="1036" y="180" font-size="12" font-weight="600" fill="#2563eb" text-anchor="end">17,276</text>
+<text x="1116" y="180" font-size="12" font-weight="600" fill="#0d9488" text-anchor="end">2,444</text>
+<text x="1202" y="180" font-size="12" font-weight="600" fill="#7c3aed" text-anchor="end">7,700</text>
+<text x="860" y="230" font-size="12" font-weight="600" fill="#0f172a">k = 5 - 8 vials</text>
+<text x="1036" y="230" font-size="12" font-weight="600" fill="#2563eb" text-anchor="end">12,394</text>
+<text x="1116" y="230" font-size="12" font-weight="600" fill="#0d9488" text-anchor="end">1,412</text>
+<text x="1202" y="230" font-size="12" font-weight="600" fill="#7c3aed" text-anchor="end">3,884</text>
+<text x="860" y="280" font-size="12" font-weight="600" fill="#0f172a">k = 9 - 16 vials</text>
+<text x="1036" y="280" font-size="12" font-weight="600" fill="#2563eb" text-anchor="end">13,108</text>
+<text x="1116" y="280" font-size="12" font-weight="600" fill="#0d9488" text-anchor="end">631</text>
+<text x="1202" y="280" font-size="12" font-weight="600" fill="#7c3aed" text-anchor="end">2,000</text>
+<text x="860" y="330" font-size="12" font-weight="600" fill="#0f172a">k = 17 - 32 vials</text>
+<text x="1036" y="330" font-size="12" font-weight="600" fill="#2563eb" text-anchor="end">8,218</text>
+<text x="1116" y="330" font-size="12" font-weight="600" fill="#0d9488" text-anchor="end">210</text>
+<text x="1202" y="330" font-size="12" font-weight="600" fill="#7c3aed" text-anchor="end">507</text>
+<text x="860" y="380" font-size="12" font-weight="600" fill="#0f172a">k &gt;= 33 vials</text>
+<text x="1036" y="380" font-size="12" font-weight="600" fill="#2563eb" text-anchor="end">1,901</text>
+<text x="1116" y="380" font-size="12" font-weight="600" fill="#0d9488" text-anchor="end">34</text>
+<text x="1202" y="380" font-size="12" font-weight="600" fill="#7c3aed" text-anchor="end">62</text>
+<line x1="860" y1="410" x2="1206" y2="410" stroke="#cbd5e1"/>
+<text x="860" y="430" font-size="12" font-weight="700" fill="#0f172a">Total (k &gt;= 2)</text>
+<text x="1036" y="430" font-size="12" font-weight="700" fill="#2563eb" text-anchor="end">52,897</text>
+<text x="1116" y="430" font-size="12" font-weight="700" fill="#0d9488" text-anchor="end">4,731</text>
+<text x="1202" y="430" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">14,153</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 650" width="1260" height="650" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+<title>USB v1.1 Split Spine and 18-Corpus Multimodal Record Architecture</title>
+<rect x="0" y="0" width="1260" height="650" fill="#f8fafc" rx="12"/>
+<text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">UnifiedSpecBench-v1.1 (USB): Leak-Free Split Spine &amp; 18-Corpus Multimodal Coverage</text>
+<text x="36" y="66" font-size="13" fill="#475569">2,915,342 canonical parent molecules (parent_ik14) across 18 spectral corpora (1D/2D/Waveform NMR, MS/MS, EI-MS, Real FTIR &amp; Raman)</text>
+<rect x="32" y="88" width="554" height="532" fill="#ffffff" stroke="#e2e8f0" rx="10"/>
+<text x="54" y="120" font-size="16" font-weight="700" fill="#0f172a">A. Canonical Molecule Split Spine (2.92M Molecules)</text>
+<text x="54" y="152" font-size="13" font-weight="600" fill="#1e293b">MASTER_TRAIN (Enc/Dec/Sim/RAG)</text>
+<text x="560" y="152" font-size="13" font-weight="700" fill="#2563eb" text-anchor="end">1,439,810 (49.4%)</text>
+<rect x="54" y="160" width="506" height="22" fill="#f1f5f9" rx="5"/>
+<rect x="54" y="160" width="243" height="22" fill="#2563eb" rx="5"/>
+<text x="54" y="198" font-size="11.5" fill="#64748b">5 balanced 20% OOF folds (~288.0k mols/fold); 0 specific-scaffold bleed</text>
+<text x="54" y="236" font-size="13" font-weight="600" fill="#1e293b">MASTER_VAL (Select + Calib)</text>
+<text x="560" y="236" font-size="13" font-weight="700" fill="#0d9488" text-anchor="end">85,235 (2.9%)</text>
+<rect x="54" y="244" width="506" height="22" fill="#f1f5f9" rx="5"/>
+<rect x="54" y="244" width="14" height="22" fill="#0d9488" rx="5"/>
+<text x="54" y="282" font-size="11.5" fill="#64748b">val_select=46,551 (early stop) | val_calib=38,684 (temp/conformal/ICL)</text>
+<text x="54" y="320" font-size="13" font-weight="600" fill="#1e293b">MASTER_TEST (Sealed Holdout)</text>
+<text x="560" y="320" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="end">345,502 (11.9%)</text>
+<rect x="54" y="328" width="506" height="22" fill="#f1f5f9" rx="5"/>
+<rect x="54" y="328" width="58" height="22" fill="#7c3aed" rx="5"/>
+<text x="54" y="366" font-size="11.5" fill="#64748b">4 Core OOD Anchors locked: SwissCat + Checked650 + MSG-test + NIST-FTIR-test</text>
+<text x="54" y="404" font-size="13" font-weight="600" fill="#1e293b">Quarantine Buffer (Tanimoto Wall)</text>
+<text x="560" y="404" font-size="13" font-weight="700" fill="#94a3b8" text-anchor="end">1,044,795 (35.8%)</text>
+<rect x="54" y="412" width="506" height="22" fill="#f1f5f9" rx="5"/>
+<rect x="54" y="412" width="177" height="22" fill="#94a3b8" rx="5"/>
+<text x="54" y="450" font-size="11.5" fill="#64748b">Excluded so train-to-4-Anchor-OOD max ECFP4 Tanimoto &lt; 0.65 (100% clean)</text>
+<line x1="54" y1="496" x2="560" y2="496" stroke="#e2e8f0"/>
+<text x="54" y="520" font-size="13" font-weight="700" fill="#1e293b">5-Fold OOF Partition Inside MASTER_TRAIN (Verifier &amp; Ranker Training)</text>
+<rect x="54" y="534" width="94" height="46" fill="#eff6ff" stroke="#93c5fd" rx="6"/>
+<text x="101" y="553" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Fold 0</text>
+<text x="101" y="571" font-size="11" fill="#334155" text-anchor="middle">279,780</text>
+<rect x="157" y="534" width="94" height="46" fill="#eff6ff" stroke="#93c5fd" rx="6"/>
+<text x="204" y="553" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Fold 1</text>
+<text x="204" y="571" font-size="11" fill="#334155" text-anchor="middle">288,877</text>
+<rect x="260" y="534" width="94" height="46" fill="#eff6ff" stroke="#93c5fd" rx="6"/>
+<text x="307" y="553" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Fold 2</text>
+<text x="307" y="571" font-size="11" fill="#334155" text-anchor="middle">286,250</text>
+<rect x="363" y="534" width="94" height="46" fill="#eff6ff" stroke="#93c5fd" rx="6"/>
+<text x="410" y="553" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Fold 3</text>
+<text x="410" y="571" font-size="11" fill="#334155" text-anchor="middle">285,643</text>
+<rect x="466" y="534" width="94" height="46" fill="#eff6ff" stroke="#93c5fd" rx="6"/>
+<text x="513" y="553" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Fold 4</text>
+<text x="513" y="571" font-size="11" fill="#334155" text-anchor="middle">299,260</text>
+<rect x="606" y="88" width="622" height="532" fill="#ffffff" stroke="#e2e8f0" rx="10"/>
+<text x="628" y="120" font-size="16" font-weight="700" fill="#0f172a">B. Active Split-Congruent Records by Modality (Log10 Scale)</text>
+<text x="628" y="161" font-size="11.5" font-weight="600" fill="#1e293b">Exp:MS2</text>
+<rect x="872" y="148" width="295" height="18" fill="#0284c7" rx="4"/>
+<text x="1173" y="161" font-size="11.5" font-weight="600" fill="#334155">1,312,814</text>
+<text x="628" y="191" font-size="11.5" font-weight="600" fill="#1e293b">Exp:1H</text>
+<rect x="872" y="178" width="287" height="18" fill="#0284c7" rx="4"/>
+<text x="1165" y="191" font-size="11.5" font-weight="600" fill="#334155">896,223</text>
+<text x="628" y="221" font-size="11.5" font-weight="600" fill="#1e293b">Exp:13C</text>
+<rect x="872" y="208" width="284" height="18" fill="#0284c7" rx="4"/>
+<text x="1162" y="221" font-size="11.5" font-weight="600" fill="#334155">792,971</text>
+<text x="628" y="251" font-size="11.5" font-weight="600" fill="#1e293b">Sim:6-Modality (NMR+IR+MS2)</text>
+<rect x="872" y="238" width="276" height="18" fill="#f59e0b" rx="4"/>
+<text x="1154" y="251" font-size="11.5" font-weight="600" fill="#334155">534,609</text>
+<text x="628" y="281" font-size="11.5" font-weight="600" fill="#1e293b">Hybrid:1H+13C (NMRGym)</text>
+<rect x="872" y="268" width="249" height="18" fill="#8b5cf6" rx="4"/>
+<text x="1127" y="281" font-size="11.5" font-weight="600" fill="#334155">148,527</text>
+<text x="628" y="311" font-size="11.5" font-weight="600" fill="#1e293b">Sim:IR</text>
+<rect x="872" y="298" width="243" height="18" fill="#f59e0b" rx="4"/>
+<text x="1121" y="311" font-size="11.5" font-weight="600" fill="#334155">114,727</text>
+<text x="628" y="341" font-size="11.5" font-weight="600" fill="#1e293b">Sim:IR+Raman (QM9S DFT)</text>
+<rect x="872" y="328" width="237" height="18" fill="#f59e0b" rx="4"/>
+<text x="1115" y="341" font-size="11.5" font-weight="600" fill="#334155">84,367</text>
+<text x="628" y="371" font-size="11.5" font-weight="600" fill="#1e293b">Exp:IR (NIST Real FTIR)</text>
+<rect x="872" y="358" width="189" height="18" fill="#0284c7" rx="4"/>
+<text x="1067" y="371" font-size="11.5" font-weight="600" fill="#334155">8,415</text>
+<text x="628" y="401" font-size="11.5" font-weight="600" fill="#1e293b">Exp:EIMS</text>
+<rect x="872" y="388" width="181" height="18" fill="#0284c7" rx="4"/>
+<text x="1059" y="401" font-size="11.5" font-weight="600" fill="#334155">5,832</text>
+<text x="628" y="431" font-size="11.5" font-weight="600" fill="#1e293b">Exp:13C Waveform (Chemotion)</text>
+<rect x="872" y="418" width="162" height="18" fill="#0284c7" rx="4"/>
+<text x="1040" y="431" font-size="11.5" font-weight="600" fill="#334155">2,365</text>
+<text x="628" y="461" font-size="11.5" font-weight="600" fill="#1e293b">Exp:1H Waveform (Chemotion)</text>
+<rect x="872" y="448" width="145" height="18" fill="#0284c7" rx="4"/>
+<text x="1023" y="461" font-size="11.5" font-weight="600" fill="#334155">1,042</text>
+<text x="628" y="491" font-size="11.5" font-weight="600" fill="#1e293b">Exp:HSQC</text>
+<rect x="872" y="478" width="141" height="18" fill="#0284c7" rx="4"/>
+<text x="1019" y="491" font-size="11.5" font-weight="600" fill="#334155">876</text>
+<text x="628" y="521" font-size="11.5" font-weight="600" fill="#1e293b">Sim:1H|13C</text>
+<rect x="872" y="508" width="141" height="18" fill="#f59e0b" rx="4"/>
+<text x="1019" y="521" font-size="11.5" font-weight="600" fill="#334155">871</text>
+<text x="628" y="551" font-size="11.5" font-weight="600" fill="#1e293b">Exp:TOCSY</text>
+<rect x="872" y="538" width="137" height="18" fill="#0284c7" rx="4"/>
+<text x="1015" y="551" font-size="11.5" font-weight="600" fill="#334155">725</text>
+<text x="628" y="581" font-size="11.5" font-weight="600" fill="#1e293b">Exp:HMBC</text>
+<rect x="872" y="568" width="136" height="18" fill="#0284c7" rx="4"/>
+<text x="1014" y="581" font-size="11.5" font-weight="600" fill="#334155">685</text>
+</svg>

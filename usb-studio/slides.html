@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnifiedSpecBench (USB v1.1) — Teammate Slide Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --code-foreground: #0f172a;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #ec4899;
+      --chart-6: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --card: #111827;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --border: #1e293b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --code-foreground: #e2e8f0;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #2dd4bf;
+        --chart-3: #a78bfa;
+        --chart-4: #fbbf24;
+        --chart-5: #f472b6;
+        --chart-6: #38bdf8;
+      }
+    }
+  </style>
+
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .slide-card { display: block !important; break-after: page; page-break-after: always; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-4 min-w-0">
+
+    <!-- Deck Controls Bar -->
+    <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">USB v1.1 Deck</span>
+        <span id="slide-counter" class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] font-mono tabular-nums">Slide 1 / 9</span>
+      </div>
+
+      <div id="slide-pills" class="flex items-center gap-1 overflow-x-auto whitespace-nowrap"></div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:opacity-80">&larr; Prev</button>
+        <button id="btn-next" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">Next &rarr;</button>
+        <button id="btn-mode" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-85">Show All 9</button>
+        <button onclick="window.print()" class="hidden sm:inline-block px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:opacity-80">Print / PDF</button>
+      </div>
+    </div>
+
+    <!-- SLIDES CONTAINER -->
+    <div id="slides-wrap" class="space-y-5">
+
+      <!-- SLIDE 1: OVERVIEW -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-6" data-slide="0">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 01 &bull; OVERVIEW</span>
+          <span>EPFL SCITAS KUMA &bull; UNIFIED SPECBENCH v1.1</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            UnifiedSpecBench (USB v1.1): One Clean, Leak-Free Benchmark for Molecular Spectra AI
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+            Chemists use laboratory spectra like fingerprints to identify unknown molecules in a vial.
+            <strong class="text-[var(--foreground)]">USB v1.1</strong> brings <strong class="text-[var(--foreground)]">18 major datasets</strong> across <strong class="text-[var(--foreground)]">NMR (1D, 2D &amp; Raw Waveforms), Mass Spectrometry, Real Infrared (FTIR), and Raman</strong> under one shared rulebook—so models never peek at test answers and outside comparisons are genuinely fair.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Unique Molecules</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono mt-1" style="color:var(--chart-1)">2.92M</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Cleaned &amp; de-duplicated</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Ready-to-Load Spectra</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono mt-1" style="color:var(--chart-2)">3.91M</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">18 corpora &bull; 16 modalities</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Train-on-Test Overlap</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono mt-1 text-[var(--success)]">0.00%</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">10/10 automated checks pass</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">SOTA Models Audited</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono mt-1" style="color:var(--chart-3)">16 + GeMS</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">+ 23.1M clean SSL spectra</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Supports All 4 Team Workflows Simultaneously From One Split</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold">1. Spectral Encoders</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Match spectra to molecules across NMR, MS, IR &amp; Raman</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold">2. Generators &amp; Simulators</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Draw unknown molecules &amp; predict spectra forward</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold">3. Rankers &amp; Calibration</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">5 balanced internal folds + dedicated calibration set</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold">4. Few-Shot Adaptation</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">71,781 multi-vial lab/paper cohorts for ICL</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2: WHY WE NEEDED IT -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="1">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 02 &bull; THE PROBLEM WE DISCOVERED</span>
+          <span>FORENSIC AUDIT OF EXISTING SPLITS</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">Why We Needed USB: Existing Splits Let AI "Peek at the Test"</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Before building USB, we audited public benchmarks and our own previous Kuma splits and uncovered three major leaks:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--error)]">Finding 1: Our Two Previous Kuma Splits Collided</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Because our encoder (<code>ShellICL</code>) and generator (<code>Decoder R0</code>) used separate split files, each trained on the other's test set—and both trained on over half of Checked-650:
+            </p>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between font-medium"><span>ShellICL Test molecules inside Decoder R0 Train</span><span class="font-mono font-bold text-[var(--error)]">63.8%</span></div>
+                <div class="h-3 rounded bg-[var(--secondary)] overflow-hidden mt-1"><div class="h-full bg-[var(--error)]" style="width:63.8%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium"><span>Decoder R0 Reserved Eval inside ShellICL Train</span><span class="font-mono font-bold text-[var(--error)]">77.7%</span></div>
+                <div class="h-3 rounded bg-[var(--secondary)] overflow-hidden mt-1"><div class="h-full bg-[var(--error)]" style="width:77.7%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium"><span>External Checked-650 Test inside Decoder R0 Train</span><span class="font-mono font-bold text-[var(--error)]">59.2%</span></div>
+                <div class="h-3 rounded bg-[var(--secondary)] overflow-hidden mt-1"><div class="h-full bg-[var(--error)]" style="width:59.2%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-medium"><span>All 3 Leaks in New USB v1.1 Master Split</span><span class="font-mono font-bold text-[var(--success)]">0.0%</span></div>
+                <div class="h-3 rounded bg-[var(--secondary)] overflow-hidden mt-1"><div class="h-full bg-[var(--success)]" style="width:2%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--warning)">Finding 2: Same Molecule, Different Disguise</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Public datasets often split by spectrum file instead of cleaned molecule—leaking salts, mirror-image twins, tautomers, and different solvents. Worse, <strong class="text-[var(--foreground)]">8,404 spectra in NMRShiftDB2 were computer-predicted</strong> rather than real lab measurements, and <strong class="text-[var(--foreground)]">ViBench's official NIST FTIR split reuses 15.2% of test molecules in train</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--chart-3)">Finding 3: Same-Paper &amp; Instrument Shortcuts</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Splitting vials from the same chemistry paper across Train and Test lets AI memorize lab-specific offsets or impurities instead of solving the chemistry—and ruins real few-shot lab calibration tests.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3: DATA INGREDIENTS (18 CORPORA) -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 03 &bull; DATA INGREDIENTS</span>
+          <span>18 DATASETS &rarr; 13 READY-TO-LOAD PARQUET DOMAINS</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">What USB v1.1 Is Built From: 18 Datasets Unified Into One Format</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Every raw format (<code>ZIP</code>, <code>LMDB</code>, <code>MSP</code>, <code>TSV</code>, <code>JSON</code>, <code>PKL</code>, <code>SDF</code>, <code>HDF5</code>, <code>Parquet</code>) is pre-cleaned into standardized tables with 3-tier molecule targets:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold" style="color:var(--chart-1)">1. Real Experimental NMR</span>
+              <span class="font-mono font-bold text-sm">1,695,862 spectra</span>
+            </div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">NMRexp (1,457,348) &amp; Checked-650 (700):</strong> 2010–2024 synthesis papers across 6 nuclei (1H, 13C, 19F, 31P, 11B, 29Si).</li>
+              <li><strong class="text-[var(--foreground)]">NMRBank (187,204), NMRShiftDB2 (38,820), NP-MRD (2,562):</strong> Pure measured literature &amp; natural products.</li>
+              <li><strong class="text-[var(--foreground)]">Chemotion Waveforms (3,407):</strong> Raw 10,000-pt 1H &amp; 8,192-pt 13C experimental traces.</li>
+              <li><strong class="text-[var(--foreground)]">EPFL Swiss Cat+ (324 / 75 vials) &amp; BMRB (5,497):</strong> Real Bruker 1D + 2D (HSQC/HMBC/COSY/TOCSY).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold" style="color:var(--chart-3)">2. Real Experimental Mass Spec</span>
+              <span class="font-mono font-bold text-sm">1,318,646 spectra</span>
+            </div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">MoNA LC-MS/MS (1,085,607):</strong> Pure experimental spectra (in-silico &amp; MassBank mirrors stripped).</li>
+              <li><strong class="text-[var(--foreground)]">MassSpecGym v1.5 (172,473):</strong> High-res MS/MS + 32,010 official candidate pools.</li>
+              <li><strong class="text-[var(--foreground)]">MassBank (60,566):</strong> MS/MS &amp; EI-MS across 50+ institutes.</li>
+              <li><strong class="text-[var(--foreground)]">Bonus SSL Pool:</strong> 23,117,249 de-contaminated <code>GeMS_A10</code> unlabeled spectra!</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold" style="color:var(--chart-2)">3. Real Experimental Infrared (FTIR)</span>
+              <span class="font-mono font-bold text-sm">8,415 spectra</span>
+            </div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">ViBench NIST Real FTIR:</strong> Real lab 1,024-pt absorbance curves across Train (4,776), Val (648), and Test (2,991).</li>
+              <li><strong class="text-[var(--foreground)]">Real Sensor Fusion:</strong> Unlocks <strong class="text-[var(--foreground)]">3,744 real paired NMR+IR</strong> and <strong class="text-[var(--foreground)]">978 real triple NMR+MS+IR</strong> molecules!</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold" style="color:var(--chart-4)">4. Simulated &amp; Hybrid (Strictly Fenced)</span>
+              <span class="font-mono font-bold text-sm">883,138 records</span>
+            </div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">Alberts 6-in-1 (534,609) &amp; QM9S IR+Raman (84,367):</strong> Aligned simulated spectra with zero sim-to-real test leak.</li>
+              <li><strong class="text-[var(--foreground)]">USPTO Quantum-MD IR (114,727) &amp; 3D CPMD NMR (871):</strong> Thermal-motion dynamics.</li>
+              <li><strong class="text-[var(--foreground)]">NMRGym (148,527):</strong> Paired 1H+13C + 22 functional groups + 7 toxicity tasks, fenced outside experimental-only shards.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4: WHAT'S NEW IN v1.1 -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 04 &bull; v1.0 &rarr; v1.1 EXPANSION</span>
+          <span>FROM 9 TO 18 CORPORA + CLEANED 23.5M SSL POOL</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">What Changed From v1.0 to v1.1</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            v1.1 doubles dataset coverage (+9 corpora, +526k molecules, +1,477,456 active spectra) while tightening leak prevention:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="font-bold text-sm" style="color:var(--chart-2)">1. First Real Experimental IR &amp; Raw NMR Waveforms</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Previously IR was simulated-only (Alberts) and NMR was peak-lists-only. v1.1 adds <strong class="text-[var(--foreground)]">NIST real FTIR</strong> and <strong class="text-[var(--foreground)]">Chemotion raw NMR waveforms</strong>—enabling real peak-free encoders and true <strong class="text-[var(--foreground)]">NMR + MS + IR</strong> experimental fusion (978 triple-modality molecules).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="font-bold text-sm" style="color:var(--chart-3)">2. 5.6&times; More Real Experimental MS/MS + Decoy Pools</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Streaming the 22.8 GB MoNA archive (stripping LipidBlast/in-silico and MassBank duplicates) adds <strong class="text-[var(--foreground)]">1,085,607 clean experimental MS2 spectra</strong> alongside all <strong class="text-[var(--foreground)]">32,010</strong> official MassSpecGym retrieval candidate pools.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="font-bold text-sm" style="color:var(--chart-1)">3. 4th Locked OOD Test Anchor</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              <code>ViBench NIST Real FTIR Test</code> (1,197 mols) is promoted alongside <code>Swiss Cat+</code>, <code>Checked-650</code>, and <code>MassSpecGym Test</code> (total <strong class="text-[var(--foreground)]">4,764 locked anchor molecules</strong>) behind the strict <code>&lt; 0.65</code> similarity wall.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="font-bold text-sm text-[var(--success)]">4. Leak-Free 23.5M DreaMS / GeMS_A10 Pretraining Mask</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              We scanned all <strong class="text-[var(--foreground)]">23,517,534</strong> unlabeled GNPS spectra on GPU against all <strong class="text-[var(--foreground)]">223,427</strong> USB val/test MS2 queries, quarantining <strong class="text-[var(--foreground)]">400,285</strong> similar spectra (cos &ge; 0.80) so teams can pretrain cleanly on <strong class="text-[var(--foreground)]">23,117,249</strong> safe spectra.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 5: THREE RULES & SPLIT SPINE -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 05 &bull; BENCHMARK DESIGN</span>
+          <span>HOW USB GUARANTEES ZERO PEEKING</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">How USB Keeps Training &amp; Testing Clean: Three Simple Rules</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Instead of splitting individual spectrum files, USB organizes all <strong class="text-[var(--foreground)]">2,915,342 unique molecules</strong> first and propagates those decisions across all 18 datasets:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+            <div class="font-bold text-sm" style="color:var(--chart-1)">Rule 1: One Molecule, One Home</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Strip salts, solvents, charges, and isotopes first so every compound gets one master ID. If a molecule goes to Test, <em>every</em> NMR, Mass Spec, IR, and Raman record of it goes to Test.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+            <div class="font-bold text-sm" style="color:var(--chart-2)">Rule 2: Families &amp; Papers Stay Together</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Molecules sharing a distinctive core structure—and all vials from the same research paper (<code>DOI</code>/<code>PMCID</code>) or lab plate—stay together, giving us <strong>14,153 clean multi-vial Test papers</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+            <div class="font-bold text-sm" style="color:var(--chart-3)">Rule 3: The Quarantine Firewall</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Close cousins (similarity &ge; 0.65), tautomer variants, and old split conflicts are parked in a <strong>Quarantine Buffer</strong> so they neither leak into Train <em>nor</em> distort Test.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+          <div class="text-xs font-bold">Where All 2,915,342 Unique Molecules Live in USB v1.1</div>
+          <div class="w-full h-7 rounded-lg overflow-hidden flex text-xs font-mono font-bold">
+            <div class="h-full flex items-center justify-center text-white" style="width:49.4%;background:var(--chart-1)" title="Train: 1,439,810">Train 49.4%</div>
+            <div class="h-full flex items-center justify-center text-white" style="width:4.5%;background:var(--chart-2)" title="Val: 85,235">Val</div>
+            <div class="h-full flex items-center justify-center text-white" style="width:11.9%;background:var(--chart-3)" title="Test: 345,502">Test 11.9%</div>
+            <div class="h-full flex items-center justify-center bg-[var(--secondary)] text-[var(--secondary-foreground)]" style="width:34.3%" title="Quarantine: 1,044,795">Quarantine 35.8%</div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div><span class="font-bold" style="color:var(--chart-1)">Train (1,439,810):</span> 5 balanced 20% folds (~287k each)</div>
+            <div><span class="font-bold" style="color:var(--chart-2)">Val (85,235):</span> 46,551 select + 38,684 calib</div>
+            <div><span class="font-bold" style="color:var(--chart-3)">Test (234,301 active):</span> Sealed final evaluation</div>
+            <div><span class="font-bold text-[var(--muted-foreground)]">Quarantine (1,044,795):</span> Absorbs cousins &amp; conflicts</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 6: VALIDATION #1 -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 06 &bull; VALIDATION ANALYSIS #1</span>
+          <span>GPU SIMILARITY WALL &amp; MOLECULE SIZE BALANCE</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">Validation #1: Proving the Safety Moat &amp; Balanced Chemistry</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Grouping molecules by rings can cause <strong class="text-[var(--foreground)]">"benzene clumping"</strong> that skews molecule sizes between Train and Test. Unlinking the top 0.1% (397) generic rings solves it completely:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="text-xs font-bold">Test A: Matching Molecule Size Curves Across Splits</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Median molecular weight stays balanced across <code>Train</code> (318.1 Da), <code>Val</code> (334.1 Da), and <code>Test</code> (327.2 Da):
+            </p>
+            <div id="slide6-size-svg" class="w-full overflow-x-auto pt-1"></div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+            <div class="text-xs font-bold">Test B: L40S-GPU All-Pairs Similarity Audit (1,439,810 Train Mols)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Every training molecule was compared against all 4 locked Core OOD Test Anchors (<code>0</code> = unrelated, <code>1.0</code> = identical, <code>0.65</code> = strict cousin wall):
+            </p>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div><div class="font-bold">EPFL Swiss Cat+ (75 Bruker vials)</div><div class="text-[var(--muted-foreground)]">p90 / max to Train &lt; 0.65</div></div>
+                <span class="px-2 py-1 rounded font-mono font-bold text-[var(--success)] bg-[var(--secondary)]">75 / 75 Clean</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div><div class="font-bold">Checked-650 NMR (500 synthesis mols)</div><div class="text-[var(--muted-foreground)]">p90 / max to Train &lt; 0.65</div></div>
+                <span class="px-2 py-1 rounded font-mono font-bold text-[var(--success)] bg-[var(--secondary)]">500 / 500 Clean</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div><div class="font-bold">MassSpecGym Official Test (2,997 mols)</div><div class="text-[var(--muted-foreground)]">p90 / max to Train &lt; 0.65</div></div>
+                <span class="px-2 py-1 rounded font-mono font-bold text-[var(--success)] bg-[var(--secondary)]">2,997 / 2,997 Clean</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div><div class="font-bold">NIST Real FTIR Official Test (1,197 mols)</div><div class="text-[var(--muted-foreground)]">Global max across all 4 anchors: <span class="font-mono">0.6495 &lt; 0.65</span></div></div>
+                <span class="px-2 py-1 rounded font-mono font-bold text-[var(--success)] bg-[var(--secondary)]">1,197 / 1,197 Clean</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7: VALIDATION #2 (16 SOTA MODELS) -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="6">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 07 &bull; VALIDATION ANALYSIS #2</span>
+          <span>AUDITING 16 PUBLISHED SOTA MODELS + 23.5M SPECTRA</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">Validation #2: How Much of the Test Did Published AI Already Memorize?</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            We checked all <strong class="text-[var(--foreground)]">314,512 active USB Val &amp; Test molecules</strong> on GPU against <strong class="text-[var(--foreground)]">16 known training sets</strong> + <strong class="text-[var(--foreground)]">23.5M unlabeled spectra</strong>:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-sm" id="s7-bar-title">Exact Memorization on Swiss Cat+ (75 Vials)</div>
+              <div class="flex gap-1">
+                <button id="btn-s7-sc" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Swiss Cat+</button>
+                <button id="btn-s7-ir" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] text-xs font-semibold">NIST FTIR</button>
+              </div>
+            </div>
+            <div id="slide7-bars" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-sm" style="color:var(--error)">Surprise #1: Cross-Modality &amp; Self-Split Leaks</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                <code>DiffMS</code>'s 2.5M Mass-Spec pool leaks <strong class="text-[var(--foreground)]">56.0%</strong> onto Swiss Cat+ NMR and <strong class="text-[var(--foreground)]">55.5%</strong> onto NIST FTIR! Even <code>ViBench</code>'s own official NIST FTIR split puts <strong class="text-[var(--foreground)]">15.2%</strong> of test molecules inside train.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-sm" style="color:var(--warning)">Surprise #2: Unlabeled DreaMS (GeMS_A10) &amp; MoNA Bleed</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                Public <code>MoNA + MassBank</code> models saw <strong class="text-[var(--foreground)]">24.0%</strong> of MassSpecGym Test, and raw <code>GeMS_A10</code> contains <strong class="text-[var(--foreground)]">700 matching test spectra (5.3% mols)</strong>—which USB v1.1 removes via its cleaned SSL mask.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-sm text-[var(--success)">Cleanest Blind Tests: Synthesis Papers &amp; USB Master Split</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                <code>Checked-650</code> &amp; <code>NMRexp Test</code> have <strong class="text-[var(--foreground)]">&le;4%–6% overlap</strong> with every outside SOTA model—and <strong class="text-[var(--success)]">0.0% with USB v1.1 Train</strong>. Quantum/DFT <code>QM9S</code> covers only <strong class="text-[var(--foreground)]">3.64%</strong> of USB Test.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 8: 10/10 CERTIFICATION & WORKFLOWS -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="7">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 08 &bull; VALIDATION SCORECARD &amp; TEAM ROLES</span>
+          <span>10 / 10 AUTOMATED CHECKS CERTIFIED</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">Validation #3: 10/10 Automated Certification &amp; Who Uses Which Split</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Every dataset file is sealed with SHA-256 checksums (<code>74/74 OK</code>) and passes 10 independent red-team gates:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L1 PASS &bull;</span> 0 duplicate/salt/mirror molecules across splits (18 corpora)</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L2 PASS &bull;</span> 0 tautomer collisions vs 4 core holdouts</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L3 PASS &bull;</span> 0 shared distinctive ring families</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L4 PASS &bull;</span> Max similarity 0.6495 &lt; 0.65 on 4 anchors</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L5 PASS &bull;</span> 0 paper/plate/OOF-fold bleed</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L6 PASS &bull;</span> SOTA holdouts intact; 0 sim in exp-only</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L7 PASS &bull;</span> Old Kuma bridge: 99,616 zero-exposure mols</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L8 PASS &bull;</span> 2.45M ICL memory fenced to Train</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L9 PASS &bull;</span> All NIST-FTIR &amp; Chemotion waveforms valid</div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]"><span class="text-[var(--success)] font-bold">L10 PASS &bull;</span> 23.1M GeMS SSL mask &amp; 13 domains tested</div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5 text-xs">
+          <div class="font-bold text-sm">Who Uses Which Split?</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold" style="color:var(--chart-1)">Encoders, Generators &amp; Forward Simulators</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Train on <code>train</code> (1,439,810 mols) &bull; Pick checkpoints on <code>val_select</code> (46,551 mols).</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold" style="color:var(--chart-2)">Candidate Rerankers &amp; Confidence Calibration</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Fit rerankers on the <strong>5 balanced 20% folds</strong> in <code>train</code> &bull; Calibrate thresholds on <code>val_calib</code> (38,684 mols).</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold" style="color:var(--chart-3)">Few-Shot Lab Adaptation &amp; Real Sensor Fusion</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Test on <strong>14,153 unseen lab cohorts</strong>, <strong>4,712 NMR+MS</strong>, <strong>3,744 NMR+IR</strong> &amp; <strong>978 triple NMR+MS+IR</strong> mols.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold text-[var(--success)">Self-Supervised Pretraining &amp; Legacy Kuma Bridge</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Pretrain MS encoders on <strong>23,117,249 clean GeMS spectra</strong>; score existing Kuma weights on <strong>99,616 clean NMRexp mols</strong> today.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 9: QUICKSTART -->
+      <article class="slide-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5 hidden" data-slide="8">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>SLIDE 09 &bull; QUICKSTART ON KUMA</span>
+          <span>READY TO LOAD IN 6 LINES OF PYTHON</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">Ready on Kuma Today: One Loader + Built-In Fair SOTA Filtering</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            All 13 dataset domains, 16-model memorization flags, and the cleaned GeMS mask live in <code class="text-[var(--code-foreground)]">/work/team-ai/STRUCTURE-louis-august/unified_specbench_v1/</code>:
+          </p>
+        </div>
+
+        <pre class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--code-foreground)] text-xs font-mono overflow-x-auto leading-relaxed">from unified_specbench import UnifiedSpecBench
+
+bench = UnifiedSpecBench("/work/team-ai/STRUCTURE-louis-august/unified_specbench_v1")
+
+nmr_train = bench.load_usb_dataset("1d_nmr", "train", modalities=["1H", "13C"])
+ir_test   = bench.load_usb_dataset("ir", "test")                        # real NIST FTIR (1,024-pt)
+wf_test   = bench.load_usb_dataset("chemotion_waveform_nmr", "test")    # raw 10k/8k NMR waveforms
+ms_fair   = bench.load_usb_dataset(
+    "ms", "test",
+    unseen_by_sota_models=["Spec2Mol_SIRIUS_MoNA_MassBank", "DiffMS_FRIGID_MSG25M_Pretrain"],
+    max_sota_tanimoto=0.65,
+)
+ssl_mask  = bench.load_gems_clean_ssl_mask()  # 23,117,249 leak-free GeMS_A10 spectra</pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-sm" style="color:var(--chart-1)">Team Reporting Rule #1: Official SOTA Score</div>
+            <p class="text-[var(--muted-foreground)] mt-1">
+              Report our score on the <strong>full official test view</strong> (<code>Checked-650</code>, <code>Swiss Cat+</code>, <code>MassSpecGym Test</code>, <code>NIST FTIR Test</code>) so numbers match published paper tables 1-to-1.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-sm text-[var(--success)]">Team Reporting Rule #2: Clean Zero-Leak Score</div>
+            <p class="text-[var(--muted-foreground)] mt-1">
+              Right next to it, report the <strong>de-contaminated subset</strong> (<code>unseen_by_sota_models=[...]</code>) so reviewers see performance on molecules neither model memorized.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <script>
+    const totalSlides = 9;
+    let currentSlide = 0;
+    let showAll = false;
+    let s7Mode = "sc";
+    const SC_BARS = [{"name": "NMRGym Public Pool", "pct": 84.0, "col": "var(--error)"}, {"name": "NMRNet (NMRShiftDB2)", "pct": 74.67, "col": "var(--error)"}, {"name": "NMRGym Official Train", "pct": 68.0, "col": "var(--error)"}, {"name": "Spec2Mol / MoNA+MassBank", "pct": 65.33, "col": "var(--error)"}, {"name": "DiffMS 2.5M (Mass-Spec Pool!)", "pct": 56.0, "col": "var(--warning)"}, {"name": "ViBench NIST FTIR Train", "pct": 34.67, "col": "var(--chart-4)"}, {"name": "MolForge / Alberts-79k", "pct": 9.33, "col": "var(--chart-2)"}, {"name": "USB v1.1 MASTER_TRAIN (Ours)", "pct": 0.0, "col": "var(--success)"}];
+    const NIST_BARS = [{"name": "DiffMS 2.5M (Mass-Spec Pool!)", "pct": 55.47, "col": "var(--error)"}, {"name": "NMRGym Public Pool", "pct": 42.27, "col": "var(--error)"}, {"name": "NMRNet (NMRShiftDB2)", "pct": 35.25, "col": "var(--warning)"}, {"name": "NMRGym Official Train", "pct": 29.66, "col": "var(--warning)"}, {"name": "Spec2Mol / MoNA+MassBank", "pct": 23.89, "col": "var(--warning)"}, {"name": "ViBench NIST Official Train (Self-Leak!)", "pct": 15.2, "col": "var(--chart-4)"}, {"name": "ViBench QM9S IR+Raman Train", "pct": 8.44, "col": "var(--chart-2)"}, {"name": "USB v1.1 MASTER_TRAIN (Ours)", "pct": 0.0, "col": "var(--success)"}];
+    const HA_BINS = {"train": [34, 546, 16383, 102035, 113618, 167700, 206668, 221943, 201922, 141661, 107246, 79122, 24729, 16213, 11454, 7420, 5208, 3641, 2986, 9281], "val": [2, 28, 526, 3555, 5168, 8415, 11881, 13787, 12950, 9318, 6902, 4677, 2514, 1591, 1150, 679, 482, 332, 235, 1043], "test": [8, 176, 2521, 14444, 23880, 38218, 50153, 54879, 50125, 38042, 28491, 19612, 8190, 5045, 3417, 2111, 1533, 1053, 876, 2728]};
+
+    function updateDeckView() {
+      document.querySelectorAll(".slide-card").forEach((c, idx) => {
+        c.classList.toggle("hidden", !showAll && idx !== currentSlide);
+      });
+      document.getElementById("slide-counter").textContent = showAll ? `All ${totalSlides} Slides` : `Slide ${currentSlide + 1} / ${totalSlides}`;
+      document.getElementById("btn-mode").textContent = showAll ? "Single Slide View" : "Show All 9";
+      document.getElementById("btn-prev").disabled = showAll || currentSlide === 0;
+      document.getElementById("btn-next").disabled = showAll || currentSlide === totalSlides - 1;
+      document.getElementById("btn-prev").style.opacity = (showAll || currentSlide === 0) ? "0.45" : "1";
+      document.getElementById("btn-next").style.opacity = (showAll || currentSlide === totalSlides - 1) ? "0.45" : "1";
+      const pills = document.getElementById("slide-pills");
+      pills.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+        const active = !showAll && i === currentSlide;
+        const cls = active ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-bold" : "bg-[var(--background)] text-[var(--muted-foreground)] hover:opacity-80";
+        return `<button data-idx="${i}" class="w-7 h-7 rounded-md border border-[var(--border)] text-xs font-mono ${cls}">${i + 1}</button>`;
+      }).join("");
+      pills.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { showAll = false; currentSlide = Number(b.dataset.idx); updateDeckView(); }));
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => { if (!showAll && currentSlide > 0) { currentSlide--; updateDeckView(); } });
+    document.getElementById("btn-next").addEventListener("click", () => { if (!showAll && currentSlide < totalSlides - 1) { currentSlide++; updateDeckView(); } });
+    document.getElementById("btn-mode").addEventListener("click", () => { showAll = !showAll; updateDeckView(); });
+    window.addEventListener("keydown", e => {
+      if (showAll) return;
+      if (e.key === "ArrowRight" || e.key === " ") { if (currentSlide < totalSlides - 1) { e.preventDefault(); currentSlide++; updateDeckView(); } }
+      else if (e.key === "ArrowLeft") { if (currentSlide > 0) { e.preventDefault(); currentSlide--; updateDeckView(); } }
+    });
+
+    function renderS7Bars() {
+      const rows = s7Mode === "sc" ? SC_BARS : NIST_BARS;
+      document.getElementById("s7-bar-title").textContent = s7Mode === "sc"
+        ? "Exact Memorization on Swiss Cat+ (75 Vials)"
+        : "Exact Memorization on NIST Real FTIR Test (1,197 Mols)";
+      document.getElementById("btn-s7-sc").className = "px-2 py-1 rounded border border-[var(--border)] text-xs font-semibold " + (s7Mode === "sc" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] text-[var(--muted-foreground)]");
+      document.getElementById("btn-s7-ir").className = "px-2 py-1 rounded border border-[var(--border)] text-xs font-semibold " + (s7Mode === "ir" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] text-[var(--muted-foreground)]");
+      document.getElementById("slide7-bars").innerHTML = rows.map(b => `
+        <div>
+          <div class="flex justify-between font-medium"><span>${b.name}</span><span class="font-mono font-bold tabular-nums">${b.pct.toFixed(1)}%</span></div>
+          <div class="h-2.5 rounded bg-[var(--secondary)] overflow-hidden mt-0.5"><div class="h-full rounded" style="width:${Math.max(b.pct, 1.5)}%;background:${b.col}"></div></div>
+        </div>`).join("");
+    }
+    document.getElementById("btn-s7-sc").addEventListener("click", () => { s7Mode = "sc"; renderS7Bars(); });
+    document.getElementById("btn-s7-ir").addEventListener("click", () => { s7Mode = "ir"; renderS7Bars(); });
+
+    function renderCharts() {
+      const W = 440, H = 185, gx = 38, gy = 14, gw = 384, gh = 134;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[300px]">`;
+      [0, 10, 20].forEach(p => {
+        const y = gy + gh - (gh * p / 20);
+        svg += `<line x1="${gx}" y1="${y}" x2="${gx+gw}" y2="${y}" stroke="var(--border)"/>`;
+        svg += `<text x="${gx-6}" y="${y+4}" font-size="12" fill="var(--muted-foreground)" text-anchor="end">${p}%</text>`;
+      });
+      [0, 15, 30, 45, 60].forEach(xv => {
+        const x = gx + gw * (xv / 60);
+        svg += `<text x="${x}" y="${gy+gh+16}" font-size="12" fill="var(--muted-foreground)" text-anchor="middle">${xv}</text>`;
+      });
+      const series = [
+        { k: "train", lbl: "Train (318.1 Da)", col: "var(--chart-1)" },
+        { k: "val",   lbl: "Val (334.1 Da)",     col: "var(--chart-2)" },
+        { k: "test",  lbl: "Test (327.2 Da)",   col: "var(--chart-3)" }
+      ];
+      series.forEach((s, idx) => {
+        const arr = HA_BINS[s.k];
+        const tot = arr.reduce((a, b) => a + b, 0);
+        const pts = arr.map((c, bi) => `${(gx + gw * ((bi * 3 + 1.5) / 60)).toFixed(1)},${(gy + gh - gh * (Math.min(20, 100 * c / tot) / 20)).toFixed(1)}`);
+        svg += `<polyline fill="none" stroke="${s.col}" stroke-width="2.5" points="${pts.join(" ")}"/>`;
+        svg += `<text x="${gx + 8 + idx * 124}" y="${gy+12}" font-size="12" font-weight="700" fill="${s.col}">${s.lbl}</text>`;
+      });
+      svg += `<text x="${gx+gw/2}" y="${gy+gh+33}" font-size="12" fill="var(--muted-foreground)" text-anchor="middle">Molecule Size (Number of Non-Hydrogen Atoms)</text></svg>`;
+      document.getElementById("slide6-size-svg").innerHTML = svg;
+      renderS7Bars();
+    }
+    window.addEventListener("themechange", renderCharts);
+    renderCharts();
+    updateDeckView();
+  </script>
+<div style="position:fixed;bottom:14px;left:14px;z-index:9999;display:flex;gap:6px;background:rgba(15,23,42,0.88);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;">
+  <a href="./" style="color:#93c5fd;text-decoration:none;font-weight:700;">&larr; USB Studio</a>
+  <span style="color:#475569;">&bull;</span>
+  <a href="slides.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Slides</a>
+  <span style="color:#475569;">&bull;</span>
+  <a href="explorer.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Explorer</a>
+  <span style="color:#475569;">&bull;</span>
+  <a href="figures.html" style="color:#e2e8f0;text-decoration:none;font-weight:600;">Figures</a>
+</div></body>
+</html>
