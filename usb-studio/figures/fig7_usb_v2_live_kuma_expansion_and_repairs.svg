@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="480" viewBox="0 0 1140 480" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+<rect width="1140" height="480" fill="#0b1220" rx="12"/>
+<text x="32" y="40" fill="#e6edf7" font-size="19" font-weight="700">UnifiedSpecBench v2.0 Live Kuma Expansion (3.02M → 8.01M Experimental Spectra, 0 Split Drift)</text>
+<text x="32" y="60" fill="#94a3b8" font-size="12.5">1,187,859 unique experimental molecules (+140,808 net new) | All 6 split-pair L1 overlaps = 0 | Gate L13 v1.3 drift = 0 | SHA256-sealed</text>
+<rect x="28" y="78" width="534" height="380" rx="10" fill="#111a2e" stroke="#24324d"/>
+<text x="48" y="106" fill="#e6edf7" font-size="14" font-weight="600">A. Experimental Spectra &amp; Multimodal Bridges (v1.3 → v2.0)</text>
+<text x="200" y="154" fill="#e6edf7" font-size="12" text-anchor="end">Total Exp. Rows (M)</text>
+<rect x="210" y="140" width="85.3" height="12" rx="3" fill="#94a3b8" fill-opacity="0.6"/>
+<text x="301.3" y="150" fill="#94a3b8" font-size="10.5">v1.3: 3.02</text>
+<rect x="210" y="155" width="226.1" height="14" rx="3" fill="#34d399" fill-opacity="0.92"/>
+<text x="442.1" y="166" fill="#e6edf7" font-size="11.5" font-weight="700">v2.0: 8.01 (2.6×)</text>
+<text x="200" y="210" fill="#e6edf7" font-size="12" text-anchor="end">Exp. IR / FTIR (×10k)</text>
+<rect x="210" y="196" width="13.6" height="12" rx="3" fill="#94a3b8" fill-opacity="0.6"/>
+<text x="229.6" y="206" fill="#94a3b8" font-size="10.5">v1.3: 0.84</text>
+<rect x="210" y="211" width="226.1" height="14" rx="3" fill="#22d3ee" fill-opacity="0.92"/>
+<text x="442.1" y="222" fill="#e6edf7" font-size="11.5" font-weight="700">v2.0: 13.98 (16.6×)</text>
+<text x="200" y="266" fill="#e6edf7" font-size="12" text-anchor="end">Exp. MS2–MS5 (M)</text>
+<rect x="210" y="252" width="48.4" height="12" rx="3" fill="#94a3b8" fill-opacity="0.6"/>
+<text x="264.4" y="262" fill="#94a3b8" font-size="10.5">v1.3: 1.32</text>
+<rect x="210" y="267" width="226.1" height="14" rx="3" fill="#38bdf8" fill-opacity="0.92"/>
+<text x="442.1" y="278" fill="#e6edf7" font-size="11.5" font-weight="700">v2.0: 6.16 (4.7×)</text>
+<text x="200" y="322" fill="#e6edf7" font-size="12" text-anchor="end">NMR ∩ IR Bridge (×10k)</text>
+<rect x="210" y="308" width="16.8" height="12" rx="3" fill="#94a3b8" fill-opacity="0.6"/>
+<text x="232.8" y="318" fill="#94a3b8" font-size="10.5">v1.3: 0.25</text>
+<rect x="210" y="323" width="226.1" height="14" rx="3" fill="#a78bfa" fill-opacity="0.92"/>
+<text x="442.1" y="334" fill="#e6edf7" font-size="11.5" font-weight="700">v2.0: 3.37 (13.5×)</text>
+<text x="200" y="378" fill="#e6edf7" font-size="12" text-anchor="end">NMR ∩ MS Bridge (×1k)</text>
+<rect x="210" y="364" width="88.8" height="12" rx="3" fill="#94a3b8" fill-opacity="0.6"/>
+<text x="304.8" y="374" fill="#94a3b8" font-size="10.5">v1.3: 2.10</text>
+<rect x="210" y="379" width="226.1" height="14" rx="3" fill="#fbbf24" fill-opacity="0.92"/>
+<text x="442.1" y="390" fill="#e6edf7" font-size="11.5" font-weight="700">v2.0: 5.34 (2.5×)</text>
+<text x="48" y="438" fill="#fbbf24" font-size="12" font-weight="600">Triple-Modality Experimental Bridge (NMR ∩ MS/MSn ∩ IR): 1,408 molecules (202 in test)</text>
+<rect x="578" y="78" width="534" height="380" rx="10" fill="#111a2e" stroke="#24324d"/>
+<text x="598" y="106" fill="#e6edf7" font-size="14" font-weight="600">B. Live 1D NMR Parser Recovery (BUG-01 nmrbank &amp; BUG-31 Mojibake)</text>
+<text x="598" y="125" fill="#94a3b8" font-size="11.5">ALL bars below were 0.0% (100% NULL) in USB v1.3 before repair!</text>
+<text x="802" y="168" fill="#e6edf7" font-size="11.5" text-anchor="end">nmrbank 1H: proton_counts (nH)</text>
+<rect x="812" y="152" width="228.2" height="22" rx="4" fill="#34d399" fill-opacity="0.9"/>
+<text x="1046.2" y="167" fill="#e6edf7" font-size="11.5" font-weight="700">97.1% (90,896/93,602)</text>
+<text x="802" y="212" fill="#e6edf7" font-size="11.5" text-anchor="end">nmrbank 1H: multiplicities</text>
+<rect x="812" y="196" width="229.7" height="22" rx="4" fill="#34d399" fill-opacity="0.9"/>
+<text x="1047.7" y="211" fill="#e6edf7" font-size="11.5" font-weight="700">97.7% (91,485/93,602)</text>
+<text x="802" y="256" fill="#e6edf7" font-size="11.5" text-anchor="end">nmrbank 1H: J-couplings (Hz)</text>
+<rect x="812" y="240" width="193.2" height="22" rx="4" fill="#22d3ee" fill-opacity="0.9"/>
+<text x="1011.2" y="255" fill="#e6edf7" font-size="11.5" font-weight="700">82.2% (76,964/93,602)</text>
+<text x="802" y="300" fill="#e6edf7" font-size="11.5" text-anchor="end">nmrexp_checked 1H: nH (BUG-31)</text>
+<rect x="812" y="284" width="233.4" height="22" rx="4" fill="#38bdf8" fill-opacity="0.9"/>
+<text x="1051.4" y="299" fill="#e6edf7" font-size="11.5" font-weight="700">99.3% (142/143)</text>
+<text x="802" y="344" fill="#e6edf7" font-size="11.5" text-anchor="end">nmrexp_checked 1H: mult (BUG-31)</text>
+<rect x="812" y="328" width="233.4" height="22" rx="4" fill="#38bdf8" fill-opacity="0.9"/>
+<text x="1051.4" y="343" fill="#e6edf7" font-size="11.5" font-weight="700">99.3% (142/143)</text>
+<text x="802" y="388" fill="#e6edf7" font-size="11.5" text-anchor="end">nmrexp_checked 1H: J (BUG-31)</text>
+<rect x="812" y="372" width="220.2" height="22" rx="4" fill="#a78bfa" fill-opacity="0.9"/>
+<text x="1038.2" y="387" fill="#e6edf7" font-size="11.5" font-weight="700">93.7% (134/143)</text>
+<text x="598" y="438" fill="#34d399" font-size="12" font-weight="600">Solvents: 54 messy strings → 15 canonical v2 solvents | Chemotion v1: 8,597 QC NMR + 3,577 ELN rxns</text>
+</svg>

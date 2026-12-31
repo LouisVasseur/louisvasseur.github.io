@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
-<title>USB v1.1 Chemical Space Parity Across Splits (Zero Percolation Skew)</title>
+<title>UnifiedSpecBench-v1.3 Chemical Space Parity Across Splits (Zero Percolation Skew)</title>
 <rect x="0" y="0" width="1200" height="520" fill="#f8fafc" rx="12"/>
 <text x="36" y="40" font-size="21" font-weight="700" fill="#0f172a">Chemical Space Parity Across MASTER_TRAIN, VAL &amp; TEST (Zero Giant-Component Skew)</text>
 <text x="36" y="64" font-size="13" fill="#475569">Unlinking top-0.1% promiscuous hub rings prevents scaffold-percolation bias in molecular weight and heavy-atom count</text>
