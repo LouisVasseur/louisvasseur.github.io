@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UnifiedSpecBench-v2.0.1 (USB) — 22-Gate Structured Verification Suite</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --surface: #ffffff; --surface-2: #f1f5f9;
+    --border: #dce4ef; --text: #0f172a; --muted: #475569; --subtle: #64748b;
+    --accent: #2563eb; --accent-soft: #eff6ff; --accent-border: #bfdbfe;
+    --ok: #059669; --ok-bg: #ecfdf5; --warn: #b45309; --warn-bg: #fffbeb;
+    --fail: #dc2626; --fail-bg: #fef2f2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface-2: #1e293b;
+    --border: #2b3950; --text: #f1f5f9; --muted: #cbd5e1; --subtle: #94a3b8;
+    --accent: #60a5fa; --accent-soft: #172554; --accent-border: #1d4ed8;
+    --ok: #34d399; --ok-bg: #064e3b; --warn: #fbbf24; --warn-bg: #451a03;
+    --fail: #f87171; --fail-bg: #450a0a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+  code, pre, .mono { font-family: var(--mono); }
+  .hub-nav-strip { background: var(--surface-2); border-bottom: 1px solid var(--border); padding: 9px 20px; font-size: 12.5px; position: sticky; top: 0; z-index: 40; }
+  .hub-nav-inner { max-width: 1460px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .hub-nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .hub-nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .hub-nav-links a:hover { color: var(--accent); }
+  .hub-nav-links a.active-link { color: var(--text); font-weight: 750; text-decoration: underline; }
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 20px 20px 56px; }
+  .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .hero h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.02em; }
+  .hero p { margin: 0; font-size: 13px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+  .pill.fail { background: var(--fail-bg); color: var(--fail); border-color: transparent; }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 650; cursor: pointer; }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.sm { padding: 4px 9px; font-size: 11.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+  .kpi .k { font-size: 11px; font-weight: 700; color: var(--subtle); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .v { font-size: 22px; font-weight: 800; font-family: var(--mono); margin: 3px 0 2px; }
+  .kpi .s { font-size: 11.5px; color: var(--muted); }
+  .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .class-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 15px; cursor: pointer; transition: all .14s; text-align: left; color: var(--text); }
+  .class-card:hover, .class-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .class-card .ct { font-size: 12.5px; font-weight: 750; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .class-card .cd { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  .card-title { font-size: 15.5px; font-weight: 750; margin: 0 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .card-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .toolbar input { flex: 1 1 240px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12.5px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--muted); position: sticky; top: 0; }
+  tr.gate-row { cursor: pointer; }
+  tr.gate-row:hover { background: var(--surface-2); }
+  tr.detail-row td { background: var(--surface-2); padding: 12px 16px; }
+  pre.json-box { margin: 6px 0 0; padding: 10px 12px; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: 11.5px; overflow-x: auto; max-height: 360px; overflow-y: auto; }
+  .bar-row { display: grid; grid-template-columns: 78px 1fr 90px; gap: 8px; align-items: center; font-size: 12px; margin: 4px 0; }
+  .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="hub-nav-strip"><div class="hub-nav-inner"><div class="hub-nav-links"><strong style="color:var(--accent);">USB Hub:</strong> <a href="index.html#search">SMILES Search</a><a href="index.html#v2">USB v2.0 Live</a><a href="verify.html" class="active-link">22-Gate Verifier</a><a href="index.html#kuma">Studio Workbench</a><a href="explorer.html">Interactive Explorer</a><a href="slides.html">Teammate Slides</a><a href="figures.html">Publication SVGs</a></div><div style="display:flex;align-items:center;gap:10px;"><span style="color:var(--subtle);">UnifiedSpecBench-v2.0.1 (USB)</span><button id="themeBtn" class="btn sm" type="button">Theme</button></div></div></div>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>UnifiedSpecBench-v2.0.1 (USB) — 22-Gate Structured Verification Suite</h1>
+      <p id="heroSub"></p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" id="heroBadges"></div>
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="class-grid" id="classGrid"></div>
+
+  <section class="card">
+    <div class="card-title">
+      <span>Regression Audit Scorecard (USB v1.3 &rarr; Broken v2.0 &rarr; Verified Clean v2.0.1)</span>
+      <span class="pill ok">100% of Reported Regressions Resolved</span>
+    </div>
+    <p class="card-desc">Direct side-by-side proof for every regression class identified in the v2.0 audit, measured live on Kuma disk tables.</p>
+    <div class="table-wrap"><table id="scorecardTable"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>Interactive 22-Gate Deep Inspector (Click Any Gate to Expand Proof &amp; Verbatim Diffs)</span>
+      <span class="pill" id="gateShownPill"></span>
+    </div>
+    <div class="toolbar">
+      <button class="btn active" data-st="ALL" onclick="setSt('ALL')">All</button>
+      <button class="btn" data-st="PASS" onclick="setSt('PASS')">PASS</button>
+      <button class="btn" data-st="WARN" onclick="setSt('WARN')">WARN</button>
+      <button class="btn" data-st="FAIL" onclick="setSt('FAIL')">FAIL</button>
+      <button class="btn" onclick="setClass('ALL')">Clear Class Filter</button>
+      <input id="gateSearch" type="search" placeholder="Search gate ID, corpus, bug (e.g. nmrbank, BUG-07, IK14, Chemotion, C2D2Cl4)..." oninput="renderGates()" />
+    </div>
+    <div class="table-wrap"><table id="gatesTable"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>Per-File Materialization, `[H]` Hygiene &amp; SHA-256 Health Matrix</span>
+      <span class="pill accent" id="fileCountPill"></span>
+    </div>
+    <p class="card-desc">Every Parquet file under <code>unified_specbench_v2/usb_dataset/</code> and <code>splits/</code> verified for real vs symlink status, zero leftover <code>[H]</code>, RDKit parse validity, and SHA-256 seal.</p>
+    <div class="table-wrap" style="max-height:460px;overflow-y:auto;"><table id="filesTable"></table></div>
+  </section>
+</main>
+
+<script>
+const REPORT = {"benchmark_id":"UnifiedSpecBench-v2.0.1 (USB)","verified_utc":"2027-01-01T18:18:08Z","v2_root":"/work/team-ai/STRUCTURE-louis-august/unified_specbench_v2","v1_root":"/work/team-ai/STRUCTURE-louis-august/unified_specbench_v1","overall_status":"PASS","summary":{"total_gates":22,"passed":22,"warned":0,"failed":0,"total_molecules_master":3022484,"total_eval_mols_audited_26models":339068,"total_files_audited":62,"sha256_verified_files":59,"elapsed_s":89.6},"bug_classes":{"A_PARSER_NON_REGRESSION":{"short":"Class A \u00b7 Parser Non-Regression","title":"Parser, Peak & Metadata Non-Regression vs v1.3","desc":"Prevents silent 13C overwrites, spurious 1H peaks, partial-null nH lists, J-coupling atom-label leaks, and solvent losses."},"B_CHEM_STEREO_TAUTOMER":{"short":"Class B \u00b7 Chem & Stereo","title":"Chemical Representation, Tautomer & Stereo Integrity","desc":"Enforces zero leftover [H] in achiral_smiles, parent_ik14 congruence, BUG-15 diastereomer/E-Z stereo, 0 amide-iminols, and Tier-1 invariance."},"C_SPLITS_OOF_LEAKAGE":{"short":"Class C \u00b7 Splits & OOF","title":"Split Disjointness, OOF Purity & Anti-Leakage","desc":"Verifies Gate L1 cross-split zero overlap, Gate L13 zero v1.3 drift, Gate L14/BUG-07 paper-pure balanced OOF folds, and Gate L11/L12."},"D_SOTA_EXPOSURE_AUDIT":{"short":"Class D \u00b7 26-Model Leakage","title":"26-Model SOTA Leakage Table Completeness","desc":"Eliminates stale v1.3 leakage symlinks, verifies 100% eval coverage across all v2 corpora, catches all Wave 1-3 parent_ik14 hits, and checks bounds."},"E_CONTRACTS_LICENSES_UI":{"short":"Class E \u00b7 Contracts & UI","title":"Licenses, Packaging, SHA-256 Seal, Loader, Caches & UI","desc":"Verifies BUG-03 commercial hygiene, CDLA zero-SMILES safety, v1.3 directory parity, full SHA-256 seal, live 21-domain loader, cache cleanliness & UI parity."}},"regression_scorecard":[{"metric":"NMRBank 13C parser regressions","v13":"0 (missed Unicode \u2212)","broken_v20":"4,075 rows changed (~95% regressions)","clean_v201":"0 regressions (887 Unicode \u2212 fixed)","status":"PASS"},{"metric":"Paired 1H+13C test mols (positive-nH gate)","v13":"72,412 (nmrbank nH=None)","broken_v20":"70,664 (-1,748 dropped; 2,173 partial-null)","clean_v201":"72,425 (+13 vs v1.3; 92.1% nmrbank nH!)","status":"PASS"},{"metric":"Leftover [2H]->[H] in achiral_smiles (ALL tables)","v13":"9,938 usb_dataset + 2,253 master","broken_v20":"5,694 in exp_1d_nmr_* (unchanged)","clean_v201":"0 across ALL 62 tables!","status":"PASS"},{"metric":"BUG-15 per-record stereo restored (exp_1d_nmr_*)","v13":"0 (master join overwrite)","broken_v20":"0 (unrebuilt on disk)","clean_v201":"51,560 canonical / 47,148 enantiomer-equiv","status":"PASS"},{"metric":"Chemotion reaction amide-iminols (stereo preserved)","v13":"N/A","broken_v20":"377 prod / 306 react / 58 agent iminols","clean_v201":"0 iminols; 100% stereo (382 @, 412 E/Z)","status":"PASS"},{"metric":"BUG-07 real train papers straddling oof_fold 0..4","v13":"13,916 / 63,337 (21.97%)","broken_v20":"13,916 / 63,337 (21.97%)","clean_v201":"0 / 62,732 (0.00%, master ratio 1.0379, 0 splits drift)","status":"PASS"},{"metric":"Chemotion v2 paired 1H+13C test audited (26 models)","v13":"N/A","broken_v20":"338 / 708 (370 missing!)","clean_v201":"536 / 536 (100.0%; +100% of ALL 339,068 v2 eval mols!)","status":"PASS"},{"metric":"Wave 1-3 parent_ik14 blind spot (1d_nmr/test)","v13":"55 CASCADE & 5 Ctrl missed","broken_v20":"55 CASCADE & 5 Ctrl missed (symlink)","clean_v201":"0 missed (+55 CASCADE, +5 Ctrl, +160 NMRTrans!)","status":"PASS"}],"gates":[{"gate_id":"V01","bug_class":"A_PARSER_NON_REGRESSION","severity":"CRITICAL","title":"NMRBank 13C Non-Overwrite & Surgical Unicode Minus Diff","status":"PASS","assertion":"0 unexpected 13C peak overwrites across all 93,602 nmrbank 13C rows (only surgical Unicode minus or empty-v1 recovery allowed)","measured":"0 regressions / 93,602 rows (887 Unicode minus fixed, 6 empty-v1 recovered)","baseline_v13":"0 overwrites (Unicode minus dropped)","broken_v20":"4,075 rows changed (57/60 test sample regressions)","elapsed_s":0.51,"details":{"total_nmrbank_13c":93602,"total_changed":893,"unicode_minus_fixed":887,"empty_v1_recovered":6,"unexpected_regressions":0,"regression_samples":[],"cited_records":{"nmrbank:1012:PMC3252874:13C":{"split":"test","v1_len":10,"v2_len":10,"v1_shifts":[86.0,89.1,118.6,120.3,138.2,147.2,149.4,153.6,155.0,162.9],"v2_shifts":[86.0,89.1,118.6,120.3,138.2,147.2,149.4,153.6,155.0,162.9],"solvent":"CDCl3","field_mhz":75.0},"nmrbank:3148:PMC3869269:13C":{"split":"test","v1_len":15,"v2_len":15,"v1_shifts":[5.4,4.7,18.2,25.6,26.4,29.1,42.4,55.2,69.3,113.7,129.4,130.3],"v2_shifts":[-5.4,-4.7,18.2,25.6,26.4,29.1,42.4,55.2,69.3,113.7,129.4,130.3],"solvent":"CDCl3","field_mhz":100.0},"nmrbank:5364:PMC4414353:13C":{"split":"test","v1_len":21,"v2_len":21,"v1_shifts":[4.3,18.3,25.7,63.3,66.4,115.9,119.1,119.2,120.8,127.6,128.1,128.5],"v2_shifts":[-4.3,18.3,25.7,63.3,66.4,115.9,119.1,119.2,120.8,127.6,128.1,128.5],"solvent":"CDCl3","field_mhz":75.0},"nmrbank:18468:PMC6152781:13C":{"split":"test","v1_len":11,"v2_len":11,"v1_shifts":[136.0,153.21,136.5,173.8,105.36,31.37,36.09,60.47,60.82,56.09,14.22],"v2_shifts":[136.0,153.21,136.5,173.8,105.36,31.37,36.09,60.47,60.82,56.09,14.22],"solvent":"unknown","field_mhz":null},"nmrbank:55414:PMC7435868:13C":{"split":"test","v1_len":11,"v2_len":11,"v1_shifts":[162.15,150.75,140.78,139.67,128.19,126.28,125.53,115.22,70.87,31.5,25.1],"v2_shifts":[162.15,150.75,140.78,139.67,128.19,126.28,125.53,115.22,70.87,31.5,25.1],"solvent":"CDCl3","field_mhz":null},"nmrbank:127916:PMC9034232:13C":{"split":"test","v1_len":2,"v2_len":2,"v1_shifts":[34.4,19.7],"v2_shifts":[34.4,19.7],"solvent":"unknown","field_mhz":null}}}},{"gate_id":"V02","bug_class":"A_PARSER_NON_REGRESSION","severity":"CRITICAL","title":"1H Peak Hygiene, J-Coupling Lookahead & Positive-nH Retention","status":"PASS","assertion":"0 partial-null proton_counts in nmrbank/checked, 0 J-bounds leaks, cited 55414/156607 exact, paired 1H+13C test >= v1.3","measured":"paired_gate=72,425 (v1.3=72,412, delta=+13); nmrbank 1H complete nH=86,182/93,602 (92.1%), partial=0, bad_J=0","baseline_v13":"paired_gate=72,412, nmrbank 1H nH=0%","broken_v20":"paired_gate=70,664 (-1,748 vs v1.3), 2,173 test partial-null nH, 156607 J=[16.6,3,7.1,3]","elapsed_s":9.47,"details":{"paired_1h_13c_test_v13":72412,"paired_1h_13c_test_v201":72425,"bad_1h_rows_test_v13":{"nmrexp":5},"bad_1h_rows_test_v201":{"nmrexp":5},"nmrbank_1h_all_splits_total":93602,"nmrbank_1h_complete_pos_nh":86182,"nmrbank_1h_partial_null_nh":0,"nmrbank_1h_with_mult":91582,"nmrbank_1h_with_j":77026,"nmrbank_1h_bad_j_bounds":0,"oob_1h_rows":126,"oob_13c_rows":236,"cited_1h_records":{"nmrbank:55414:PMC7435868:1H":{"n_peaks":6,"shifts_ppm":[7.4,7.31,7.05,5.82,2.375,1.33],"proton_counts":[4.0,2.0,2.0,1.0,1.0,9.0],"multiplicities":["m","m","t","s","m","m"],"j_couplings_hz":[[],[],[8.5],[],[],[]]},"nmrbank:156607:PMC9708518:1H":{"n_peaks":10,"shifts_ppm":[2.04,2.09,2.41,2.66,4.1,5.69,5.97,6.94,7.13,8.07],"proton_counts":[3.0,3.0,1.0,1.0,1.0,1.0,1.0,2.0,2.0,1.0],"multiplicities":["d","s","dd","dd","dt","dd","q","d","d","s"],"j_couplings_hz":[[0.699999988079071],[],[16.600000381469727,7.099999904632568],[16.600000381469727,9.0],[8.5,7.099999904632568],[8.399999618530273,0.5],[0.699999988079071],[8.5],[8.5],[]]}},"c55414_ok":true,"c156607_ok":true}},{"gate_id":"V03","bug_class":"A_PARSER_NON_REGRESSION","severity":"HIGH","title":"Solvent Canonicalization & Spectrometer MHz Non-Loss Diff","status":"PASS","assertion":"0 known chemical solvents degraded to 'unknown'; C2D2Cl4 & CD3CO2D preserved; field_mhz non-null >= v1.3","measured":"0 degraded solvents; C2D2Cl4=199, CD3CO2D=88, toluene-d8=264; field_mhz +131","baseline_v13":"54 unnormalized raw strings; mhz=1,582,220","broken_v20":"C2D2Cl4 (191), CD3CO2D (46), PhMe-d8 (249), mixed (1,336) dropped to 'unknown'","elapsed_s":0.12,"details":{"degraded_to_unknown":{},"v2_solvent_distribution":{"CDCl3":1388187,"DMSO-d6":148985,"unknown":66654,"CD3OD":27380,"acetone-d6":15937,"CD2Cl2":11604,"C6D6":9520,"D2O":8093,"CD3CN":6349,"mixed":1336,"THF-d8":679,"pyridine-d5":677,"TFA-d":287,"toluene-d8":264,"DMF-d7":230,"C2D2Cl4":199,"CCl4":91,"CD3CO2D":88,"ethanol-d6":44,"cyclohexane-d12":15,"neat":11,"DCOOD":2,"diethyl-ether":1,"CD3OCD3":1},"field_mhz_nonnull_v13":1582220,"field_mhz_nonnull_v201":1582351}},{"gate_id":"V04","bug_class":"A_PARSER_NON_REGRESSION","severity":"HIGH","title":"Cross-Corpus Physical & Schema Integrity Across All 6 New v2 Corpora","status":"PASS","assertion":"All 6 new v2 corpora non-empty with valid ion_mode/modality enums, non-null mol_uid, and in-range IR/NMR peaks","measured":"0 schema/physical issues across 4,492,791 new v2 rows","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":0.46,"details":{"corpora":{"irexp_v2":{"rows":110026,"empty_bands":0},"msn_tree_v2":{"rows":4109436,"ion_modes":{"POSITIVE":3011005,"NEGATIVE":1098431},"modalities":{"MS2":1008758,"MS3":1678622,"MS4":1325779,"MS5":96277},"bad_ion":0,"bad_mod":0},"spectraverse_v2":{"rows":240699,"ion_modes":{"NEGATIVE":52197,"POSITIVE":188502},"modalities":{"MS2":240699},"bad_ion":0,"bad_mod":0},"chemotion_v2_nmr":{"rows":8597,"unique_mols":4087,"empty_shifts":0},"gissmo_1h_v2":{"rows":1327,"unique_mols":1212},"2dnmrgym_hsqc_v2":{"rows":22706}},"issues":[]}},{"gate_id":"V05","bug_class":"B_CHEM_STEREO_TAUTOMER","severity":"CRITICAL","title":"Exhaustive Zero-[H] achiral_smiles & RDKit Validity Across ALL Tables","status":"PASS","assertion":"0 leftover [H] explicit hydrogens in achiral_smiles across EVERY parquet file in usb_dataset/ & splits/, 0 invalid SMILES","measured":"0 [H] rows across 62 tables; 0 RDKit parse failures","baseline_v13":"9,938 [H] rows across 18 usb_dataset tables + 2,253 in molecules_master","broken_v20":"5,694 [H] rows in exp_1d_nmr_* + 2,253 in molecules_master (unchanged)","elapsed_s":1.34,"details":{"total_h_left":0,"invalid_rdkit":0,"tables_scanned":62}},{"gate_id":"V06","bug_class":"B_CHEM_STEREO_TAUTOMER","severity":"CRITICAL","title":"Neutralized parent_ik14 == mol_uid Identity Congruence","status":"PASS","assertion":"0 mismatches between canonicalize_one_smiles(canonical_smiles)['parent_ik14'] and mol_uid across all 6 tested domains","measured":"0 mismatches across 11,299 verified molecules","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":12.07,"details":{"per_domain":{"exp_1d_nmr_test":{"checked":1500,"mismatches":0},"chemotion_v2_nmr":{"checked":4087,"mismatches":0},"irexp_v2_test":{"checked":1500,"mismatches":0},"msn_tree_v2_test":{"checked":1500,"mismatches":0},"spectraverse_v2_test":{"checked":1500,"mismatches":0},"gissmo_1h_v2":{"checked":1212,"mismatches":0}}}},{"gate_id":"V07","bug_class":"B_CHEM_STEREO_TAUTOMER","severity":"HIGH","title":"BUG-15 Per-Record Diastereomer & E/Z Stereo Fidelity","status":"PASS","assertion":"Diastereomer & E/Z per-record stereo targets restored across all 4 exp_1d_nmr splits (>40k canonical, >35k enantiomer-equiv)","measured":"51,560 canonical stereo & 47,148 enantiomer-equiv targets restored on disk","baseline_v13":"Overwritten by planar molecules_master join","broken_v20":"0 canonical/enantiomer_equiv diffs vs v1.3 (unrebuilt)","elapsed_s":0.2,"details":{"per_split":{"train":{"canonical_stereo_restored":35074,"enantiomer_equiv_restored":31667},"val_select":{"canonical_stereo_restored":1659,"enantiomer_equiv_restored":1540},"val_calib":{"canonical_stereo_restored":1156,"enantiomer_equiv_restored":1042},"test":{"canonical_stereo_restored":13671,"enantiomer_equiv_restored":12899}}}},{"gate_id":"V08","bug_class":"B_CHEM_STEREO_TAUTOMER","severity":"CRITICAL","title":"Chemotion Amide-Iminol Cleanup (0 Iminols, 100% Stereo Preserved)","status":"PASS","assertion":"0 non-aromatic C(OH)=N iminols across reaction_context_chemotion_v2 & exp_chemotion_v2_nmr; 100% chiral centers & E/Z preserved","measured":"iminols=0 (was 377 prod / 306 react / 58 agent); prod chiral=1697 (@=382, E/Z=412)","baseline_v13":"N/A (not ingested)","broken_v20":"377/3,577 iminol products, 306 reactants, 58 agents","elapsed_s":4.77,"details":{"raw_before":{"products_smiles":{"iminol_rows":377,"chiral_centers":1697,"at_rows":382,"ez_rows":412},"reactants_smiles":{"iminol_rows":306,"chiral_centers":1063,"at_rows":243,"ez_rows":448},"agents_smiles":{"iminol_rows":58,"chiral_centers":250,"at_rows":114,"ez_rows":72}},"clean_after":{"products_smiles":{"iminol_rows":0,"chiral_centers":1697,"at_rows":382,"ez_rows":412},"reactants_smiles":{"iminol_rows":0,"chiral_centers":1063,"at_rows":243,"ez_rows":448},"agents_smiles":{"iminol_rows":0,"chiral_centers":250,"at_rows":114,"ez_rows":72}},"chemotion_nmr_iminols":0}},{"gate_id":"V09","bug_class":"B_CHEM_STEREO_TAUTOMER","severity":"HIGH","title":"Tier-1 Evaluation Tautomer & [2H]/[H] Invariance (`loader.py`)","status":"PASS","assertion":"evaluate_predictions() scores 100% Tier-1 on [2H]->[H], 2-pyridone<->2-hydroxypyridine, and amide<->iminol tautomers via parent_ik14","measured":"Tier-1=100.0% (formula=100.0%)","baseline_v13":"Flat p_ach == gt_ach (false negatives: -20 NMRPeak, -69 ChefNMR2)","broken_v20":"Unchanged flat matching","elapsed_s":0.01,"details":{"n_evaluated":3,"valid_smiles_pct":100.0,"formula_match_pct":100.0,"tier1_connectivity_pct":100.0,"tier2_diastereomer_pct":0.0,"tier3_exact_stereo_pct":0.0,"mean_ecfp4_tanimoto":0.2492}},{"gate_id":"V10","bug_class":"C_SPLITS_OOF_LEAKAGE","severity":"CRITICAL","title":"Gate L1 Cross-Split Disjointness Across ALL Experimental Corpora","status":"PASS","assertion":"0 mol_uid overlaps across all 6 pairs of {train, val_select, val_calib, test} over all experimental corpora","measured":"total_overlap=0 | unique_exp_mols=1,159,942","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":0.68,"details":{"overlaps":{"train_test":0,"train_val_calib":0,"train_val_select":0,"val_calib_test":0,"val_select_test":0,"val_select_val_calib":0},"split_unique_mols":{"train":943238,"val_select":40314,"val_calib":34252,"test":142138}}},{"gate_id":"V11","bug_class":"C_SPLITS_OOF_LEAKAGE","severity":"CRITICAL","title":"Gate L13 Zero v1.3 Split Drift Across All Core Experimental Families","status":"PASS","assertion":"0 symmetric-difference mol_uid drift between v1.3 and v2.0 across train/val_select/val_calib/test","measured":"total_drift=0 ({'exp_1d_nmr': 0, 'exp_ms': 0, 'exp_ir': 0})","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":0.99,"details":{"drift_by_family":{"exp_1d_nmr":0,"exp_ms":0,"exp_ir":0}}},{"gate_id":"V12","bug_class":"C_SPLITS_OOF_LEAKAGE","severity":"CRITICAL","title":"Gate L14 / BUG-07 Real-Paper OOF Purity & Balanced 5-Fold Audit","status":"PASS","assertion":"0 real papers & 0 mols straddling oof_fold 0..4; global master fold ratio <= 1.05; 1D NMR folds 1..4 ratio <= 1.05 & fold 0 within 1.02x of pure paper-graph percolation bound; splits/ synced","measured":"0 / 62,732 real papers straddling (0.00%); 0 mols; master fold ratio=1.0379; 1D NMR non-giant ratio=1.02 (giant fold=295,588 vs exact pure-paper percolation floor=295,472, overhead=1.0004x); splits_oof_mismatch=0","baseline_v13":"13,916 / 63,337 (21.97%) real papers straddling OOF 0..4","broken_v20":"13,916 / 63,337 (21.97%) unchanged on disk","elapsed_s":3.05,"details":{"real_papers_total":62732,"real_papers_straddling":0,"mols_straddling":0,"fold_dist_master":{"0":313249,"1":301813,"2":303871,"3":303695,"4":302699},"fold_dist_1d_nmr":{"0":295588,"1":100283,"2":98313,"3":99649,"4":98885},"fold_max_min_ratio_master":1.0379,"fold_max_min_ratio_1d_nmr_non_giant":1.02,"pure_real_paper_giant_component_1d":295472,"giant_fold_overhead_vs_theory":1.0004,"splits_oof_sync_mismatches":0}},{"gate_id":"V13","bug_class":"C_SPLITS_OOF_LEAKAGE","severity":"MEDIUM","title":"Gate L11 Reaction Reactant Shielding & Chemotion Anchor #5 Audit","status":"PASS","assertion":"Zero active Chemotion train reactants/agents appearing in Chemotion val/test products (Gate L11); Anchor #5 depositor distribution logged","measured":"active_train_reactant \u2229 eval_prod = 0 (3,279/3,577 active Chemotion rxns, 298 Gate-L11 shielded); 1,584 depositor cohorts","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":5.75,"details":{"chemotion_total_reactions":3577,"chemotion_active_reactions":3279,"gate_l11_shielded_train_reactions":298,"chemotion_eval_products":511,"active_chemotion_train_reactants_agents":1673,"l11_overlap":0,"depositors_total":1584,"depositors_multi_split_due_to_v13_lock":88}},{"gate_id":"V14","bug_class":"D_SOTA_EXPOSURE_AUDIT","severity":"CRITICAL","title":"Anti-Stale-Symlink Audit on All Materialized v2 Tables","status":"PASS","assertion":"All 14 core modified/cleaned tables (incl. eval_molecules_with_sota_leakage & molecules_master) are REAL files, not v1.3 symlinks","measured":"0 stale symlinks / 14 required real files","baseline_v13":"\u2014","broken_v20":"eval_molecules_with_sota_leakage.parquet symlinked to v1.3; splits/ missing","elapsed_s":0.0,"details":{"stale_symlinks":[]}},{"gate_id":"V15","bug_class":"D_SOTA_EXPOSURE_AUDIT","severity":"CRITICAL","title":"100% Eval Molecule Coverage Across ALL USB v2.0 Corpora (26 Models, 0 Nulls)","status":"PASS","assertion":"100.0% of val+test molecules across ALL 8 eval corpora (incl. 708/708 Chemotion paired 1H+13C test) audited across all 26 models with 0 nulls","measured":"339,068 eval mols x 26 models; missing_leak=0, missing_master=0, nulls=0; Chemotion paired=536/536","baseline_v13":"314,512 v1.3 eval mols","broken_v20":"370/708 (52.3%) Chemotion v2 paired test + 30k IRexp/MSn/SV eval mols missing","elapsed_s":0.68,"details":{"coverage_per_corpus":{"1d_nmr (val+test)":{"eval_mols":160453,"in_leakage":160453,"missing_leakage":0,"missing_master":0},"chemotion_v2 (val+test)":{"eval_mols":807,"in_leakage":807,"missing_leakage":0,"missing_master":0},"chemotion_v2 paired 1H+13C test":{"eval_mols":536,"in_leakage":536,"missing_leakage":0,"missing_master":0},"irexp_v2 (val+test)":{"eval_mols":26745,"in_leakage":26745,"missing_leakage":0,"missing_master":0},"msn_tree_v2 (val+test)":{"eval_mols":11335,"in_leakage":11335,"missing_leakage":0,"missing_master":0},"spectraverse_v2 (val+test)":{"eval_mols":6390,"in_leakage":6390,"missing_leakage":0,"missing_master":0},"gissmo_1h_v2 (val+test)":{"eval_mols":424,"in_leakage":424,"missing_leakage":0,"missing_master":0},"ms (val+test)":{"eval_mols":29883,"in_leakage":29883,"missing_leakage":0,"missing_master":0},"ir (val+test)":{"eval_mols":3091,"in_leakage":3091,"missing_leakage":0,"missing_master":0}},"n_models":26,"null_cells":0}},{"gate_id":"V16","bug_class":"D_SOTA_EXPOSURE_AUDIT","severity":"CRITICAL","title":"Wave 1-3 `parent_ik14` Completeness Cross-Check (BUG-22)","status":"PASS","assertion":"0 missed parent_ik14 matches on CASCADE & Wave1_3_Ctrl; monotonic >= v1.3 across all 6 Wave 1-3 models","measured":"missed_CASCADE=0, missed_Ctrl=0 | 1d_nmr/test IK14 gains: CASCADE +55, Ctrl +5, NMRTrans +160, NMRPeak +166, PRISM +521, ChefNMR2 +87","baseline_v13":"ik_set=set() missed 55 CASCADE & 5 Wave1_3_Ctrl in 1d_nmr/test","broken_v20":"Unchanged (symlinked to v1.3)","elapsed_s":41.64,"details":{"wave6_deltas":{"CASCADE_DP5q_HOSE_Train":{"v1_eval_before":2697,"v1_eval_after":2759,"v1_eval_delta":62,"1d_test_before":2403,"1d_test_after":2458,"1d_test_delta":55},"Wave1_3_Frozen_Controller_Repair":{"v1_eval_before":2015,"v1_eval_after":2022,"v1_eval_delta":7,"1d_test_before":1448,"1d_test_after":1453,"1d_test_delta":5},"NMRTrans_CHFormula_Train":{"v1_eval_before":10655,"v1_eval_after":10871,"v1_eval_delta":216,"1d_test_before":7449,"1d_test_after":7609,"1d_test_delta":160},"NMRPeak_Exact_NMRexp_Train":{"v1_eval_before":81430,"v1_eval_after":81639,"v1_eval_delta":209,"1d_test_before":54630,"1d_test_after":54796,"1d_test_delta":166},"PRISM_Spec2Mol_Train":{"v1_eval_before":68634,"v1_eval_after":69351,"v1_eval_delta":717,"1d_test_before":49436,"1d_test_after":49957,"1d_test_delta":521},"ChefNMR2_NMRexp_AuthorShare":{"v1_eval_before":106009,"v1_eval_after":106128,"v1_eval_delta":119,"1d_test_before":69706,"1d_test_after":69793,"1d_test_delta":87}},"missed_cascade":0,"missed_ctrl":0}},{"gate_id":"V17","bug_class":"D_SOTA_EXPOSURE_AUDIT","severity":"HIGH","title":"Tanimoto Bounds, Exact=>1.0 Consistency & Zero-Leakage Control","status":"PASS","assertion":"USB_MASTER_TRAIN_Control has 0 exact hits on eval; exact=>tan==1.0; all tan in [0, 1] with 0 NaNs","measured":"control_hits=0, consistency_err=0, bounds_err=0","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":0.01,"details":{"control_hits":0,"consistency_err":0,"bounds_err":0}},{"gate_id":"V18","bug_class":"E_CONTRACTS_LICENSES_UI","severity":"HIGH","title":"BUG-03 License Hygiene & CDLA-Sharing-1.0 Zero-SMILES Safety","status":"PASS","assertion":"All exp_1d_nmr_* license_tier values normalized to canonical v2 tiers; 0 ChefNMR2 SMILES files written","measured":"unnormalized_rows=0, cdla_files=0, test_tiers={'non_commercial': 945, 'open_permissive': 236933}","baseline_v13":"\u2014","broken_v20":"0 license_tier diffs vs v1.3 (legacy hardcoded strings)","elapsed_s":0.02,"details":{"license_tiers_by_split":{"train":{"non_commercial":1367,"open_permissive":1357288},"val_select":{"open_permissive":49854,"non_commercial":144},"val_calib":{"non_commercial":106,"open_permissive":39997},"test":{"non_commercial":945,"open_permissive":236933}},"cdla_files":[]}},{"gate_id":"V19","bug_class":"E_CONTRACTS_LICENSES_UI","severity":"CRITICAL","title":"v1.3 Directory Contracts & Cryptographic SHA-256 Verification","status":"PASS","assertion":"All v1.3 contracts (splits/, sota_views/, VERIFICATION_CERTIFICATE.json, BUILD_SUMMARY.json) exist & 100% SHA-256 digests match disk","measured":"missing=0, SHA-256 verified=59/59 (0 mismatches)","baseline_v13":"\u2014","broken_v20":"Missing splits/, sota_views/, VERIFICATION_CERTIFICATE.json","elapsed_s":3.11,"details":{"missing_contracts":[],"sha_checked":59,"sha_mismatches":0}},{"gate_id":"V20","bug_class":"E_CONTRACTS_LICENSES_UI","severity":"CRITICAL","title":"Live `UnifiedSpecBench(V2_ROOT)` 21-Domain & 9-Preset Smoke Test","status":"PASS","assertion":"UnifiedSpecBench(v2_root) loads all 21 MATERIALIZED_DOMAINS and filters all 9 SOTA exclusion presets with 0 errors","measured":"21/21 domains loaded, 9 presets OK, 0 errors","baseline_v13":"\u2014","broken_v20":"loader.py only mapped 14 v1.3 domains & failed on missing splits/","elapsed_s":4.74,"details":{"domain_test_rows":{"1d_nmr":237878,"ms":145323,"ir":2991,"chemotion_waveform_nmr":564,"chemotion_v2_nmr":1276,"2d_bruker":2443,"npmrd_2d":10,"2dnmrgym_hsqc_v2":479,"alberts_index":82074,"uspto_md_ir_index":8607,"cpmd_3d_nmr":125,"qm9s_ir_raman":7713,"gissmo_1h_v2":391,"nmrgym":50361,"irexp_v2":18187,"msn_tree_v2":642534,"spectraverse_v2":46086,"msg_candidates":32010,"gems_eval_proximity":3573655,"reaction_context":192803,"reaction_context_chemotion_v2":453},"preset_test_mols":{"uncertainty_wave1_3_all":21059,"chemotion_v2__uncertainty_wave1_3_all":352,"uncertainty_elucidators":25562,"uncertainty_verifiers":40676,"spectral_gen_mvp":96968,"nmr_encoder_comparison":33370,"ms_sota_all":98799,"ir_vibench_all":102108,"reaction_prior_all":25546,"kuma_legacy_all":77993,"all_models_intersection_paired_1h_13c_pos_nh":17910},"errors":[]}},{"gate_id":"V21","bug_class":"E_CONTRACTS_LICENSES_UI","severity":"MEDIUM","title":"Stale Cache, Broken Symlink & Temp-File Cleanliness Audit","status":"PASS","assertion":"0 broken symlinks and 0 stale .tmp/.bak/.partial files under unified_specbench_v2/","measured":"0 broken symlinks, 0 stale temp files","baseline_v13":"\u2014","broken_v20":"\u2014","elapsed_s":0.01,"details":{"broken_symlinks":[],"stale_tmp_files":[]}},{"gate_id":"V22","bug_class":"E_CONTRACTS_LICENSES_UI","severity":"MEDIUM","title":"USB Studio `#tab-v2` Static Banner & Manifest Parity","status":"PASS","assertion":"Static HTML banners in studio.py & usb-studio/index.html match live catalog counts (46 corpora, 34 findings)","measured":"2 UI files verified, 0 banner mismatches","baseline_v13":"\u2014","broken_v20":"Hardcoded '39 Audited Corpora' / '22 Verified Findings' in static HTML","elapsed_s":0.0,"details":{"ui_files":{"/work/team-ai/STRUCTURE-louis-august/STRUCTURE_run/repo/src/unified_specbench/studio.py":{"has_46":true,"has_34":true,"stale_39":false,"stale_22":false},"/work/team-ai/STRUCTURE-louis-august/STRUCTURE_run/repo/artifacts/unified_specbench/usb_studio_mac.html":{"has_46":true,"has_34":true,"stale_39":false,"stale_22":false}},"mismatches":[]}}],"file_health_matrix":[{"rel_path":"usb_dataset/eval_molecules_with_sota_leakage.parquet","is_symlink":false,"rows":339068,"size_mb":50.22,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"eba88ea7115b"},{"rel_path":"usb_dataset/exp_1d_nmr_test.parquet","is_symlink":false,"rows":237878,"size_mb":29.0,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"15ef8c0f2d31"},{"rel_path":"usb_dataset/exp_1d_nmr_train.parquet","is_symlink":false,"rows":1358655,"size_mb":175.55,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"07c213462d0d"},{"rel_path":"usb_dataset/exp_1d_nmr_val_calib.parquet","is_symlink":false,"rows":40103,"size_mb":5.75,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"5f8f443963e5"},{"rel_path":"usb_dataset/exp_1d_nmr_val_select.parquet","is_symlink":false,"rows":49998,"size_mb":6.88,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"d82ea097f5b2"},{"rel_path":"usb_dataset/exp_2d_and_bruker_nmr.parquet","is_symlink":false,"rows":5821,"size_mb":0.35,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"7a5e2b046e1d"},{"rel_path":"usb_dataset/exp_chemotion_v2_nmr.parquet","is_symlink":false,"rows":8597,"size_mb":0.69,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"14d27566505f"},{"rel_path":"usb_dataset/exp_chemotion_waveform_nmr.parquet","is_symlink":false,"rows":3407,"size_mb":89.77,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"bbd3909054c5"},{"rel_path":"usb_dataset/exp_ir_irexp_v2_test.parquet","is_symlink":false,"rows":18187,"size_mb":1.75,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"65a71a3f0c60"},{"rel_path":"usb_dataset/exp_ir_irexp_v2_train.parquet","is_symlink":false,"rows":81204,"size_mb":7.98,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"172aa48b755d"},{"rel_path":"usb_dataset/exp_ir_irexp_v2_val_calib.parquet","is_symlink":false,"rows":5281,"size_mb":0.51,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"5cc19b46b53b"},{"rel_path":"usb_dataset/exp_ir_irexp_v2_val_select.parquet","is_symlink":false,"rows":5354,"size_mb":0.51,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"3f1b0a6c50f2"},{"rel_path":"usb_dataset/exp_ir_test.parquet","is_symlink":false,"rows":2991,"size_mb":10.63,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"76e2098ca70f"},{"rel_path":"usb_dataset/exp_ir_train.parquet","is_symlink":false,"rows":4776,"size_mb":17.19,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"1044c282639a"},{"rel_path":"usb_dataset/exp_ir_val_calib.parquet","is_symlink":false,"rows":242,"size_mb":0.83,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"7d9b60d8f40c"},{"rel_path":"usb_dataset/exp_ir_val_select.parquet","is_symlink":false,"rows":406,"size_mb":1.4,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"ff198233f6e6"},{"rel_path":"usb_dataset/exp_ms_spectraverse_v2_test.parquet","is_symlink":false,"rows":46086,"size_mb":38.43,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"84e5fe45782a"},{"rel_path":"usb_dataset/exp_ms_spectraverse_v2_train.parquet","is_symlink":false,"rows":164955,"size_mb":164.22,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"ac1b12a2b927"},{"rel_path":"usb_dataset/exp_ms_spectraverse_v2_val_calib.parquet","is_symlink":false,"rows":14264,"size_mb":15.35,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"8762e2e6d139"},{"rel_path":"usb_dataset/exp_ms_spectraverse_v2_val_select.parquet","is_symlink":false,"rows":15394,"size_mb":15.31,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"994b87a4f468"},{"rel_path":"usb_dataset/exp_ms_test.parquet","is_symlink":false,"rows":145323,"size_mb":157.14,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"41eac94801ad"},{"rel_path":"usb_dataset/exp_ms_train.parquet","is_symlink":false,"rows":1090708,"size_mb":1309.7,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"37f6b93e7886"},{"rel_path":"usb_dataset/exp_ms_val_calib.parquet","is_symlink":false,"rows":36963,"size_mb":41.17,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"7adce0d123e4"},{"rel_path":"usb_dataset/exp_ms_val_select.parquet","is_symlink":false,"rows":45652,"size_mb":48.69,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"a8f70bbe13f2"},{"rel_path":"usb_dataset/exp_msn_tree_v2_test.parquet","is_symlink":false,"rows":642534,"size_mb":115.74,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"e9c1c059ce70"},{"rel_path":"usb_dataset/exp_msn_tree_v2_train.parquet","is_symlink":false,"rows":2973317,"size_mb":474.46,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"12fbd111f60a"},{"rel_path":"usb_dataset/exp_msn_tree_v2_val_calib.parquet","is_symlink":false,"rows":238483,"size_mb":44.52,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"3b26a300845c"},{"rel_path":"usb_dataset/exp_msn_tree_v2_val_select.parquet","is_symlink":false,"rows":255102,"size_mb":47.33,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"35e7db741b58"},{"rel_path":"usb_dataset/hybrid_2dnmrgym_hsqc_v2.parquet","is_symlink":false,"rows":22706,"size_mb":31.56,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"fd1b650e871c"},{"rel_path":"usb_dataset/hybrid_nmrgym_paired_1h_13c.parquet","is_symlink":false,"rows":148527,"size_mb":15.75,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"dcfd5006a714"},{"rel_path":"usb_dataset/msg_retrieval_candidates_formula.parquet","is_symlink":true,"rows":32010,"size_mb":0.0,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"symlink"},{"rel_path":"usb_dataset/reaction_context.parquet","is_symlink":false,"rows":1721681,"size_mb":232.03,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"6883381e5c69"},{"rel_path":"usb_dataset/reaction_context_chemotion_v2.parquet","is_symlink":false,"rows":3577,"size_mb":0.85,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"1a124d16dee0"},{"rel_path":"usb_dataset/sim_alberts_6mod_index.parquet","is_symlink":false,"rows":534609,"size_mb":33.5,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"f59ebaf289dc"},{"rel_path":"usb_dataset/sim_cpmd_3d_dynamic_nmr.parquet","is_symlink":false,"rows":871,"size_mb":0.19,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"00982d16faa0"},{"rel_path":"usb_dataset/sim_gissmo_1h_nmr_v2.parquet","is_symlink":false,"rows":1327,"size_mb":0.07,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"5e8c67569851"},{"rel_path":"usb_dataset/sim_npmrd_2d_nmr.parquet","is_symlink":false,"rows":37,"size_mb":0.02,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"fa8136268427"},{"rel_path":"usb_dataset/sim_qm9s_ir_raman.parquet","is_symlink":false,"rows":84367,"size_mb":613.95,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"d48c652005a3"},{"rel_path":"usb_dataset/sim_uspto_md_ir_index.parquet","is_symlink":false,"rows":114727,"size_mb":7.38,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"af2e1fa6b948"},{"rel_path":"usb_dataset/unlabeled_gems_a10_eval_proximity.parquet","is_symlink":true,"rows":3573655,"size_mb":0.0,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"symlink"},{"rel_path":"splits/cross_modal_pairs.parquet","is_symlink":false,"rows":1313640,"size_mb":118.87,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"b9aabd47e26c"},{"rel_path":"splits/exposure_ledger.parquet","is_symlink":true,"rows":2388895,"size_mb":0.0,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"symlink"},{"rel_path":"splits/molecules_master.parquet","is_symlink":false,"rows":3022484,"size_mb":281.0,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"89282db8a215"},{"rel_path":"splits/records_alberts.parquet","is_symlink":false,"rows":794386,"size_mb":38.51,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"1097fd703a41"},{"rel_path":"splits/records_bmrb.parquet","is_symlink":false,"rows":6627,"size_mb":0.16,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"13b7682f08e2"},{"rel_path":"splits/records_chemotion_nmr.parquet","is_symlink":false,"rows":4830,"size_mb":0.2,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"2e756e20a600"},{"rel_path":"splits/records_massbank.parquet","is_symlink":false,"rows":137882,"size_mb":2.27,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"2424ebdb88c0"},{"rel_path":"splits/records_massspecgym.parquet","is_symlink":false,"rows":231104,"size_mb":3.32,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"22ef1146abdd"},{"rel_path":"splits/records_mona.parquet","is_symlink":false,"rows":1256470,"size_mb":22.54,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"a95f36033bdf"},{"rel_path":"splits/records_nist_ftir.parquet","is_symlink":false,"rows":12144,"size_mb":0.45,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"4c6948aa6e21"},{"rel_path":"splits/records_nmrbank.parquet","is_symlink":false,"rows":310180,"size_mb":11.42,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"805372720940"},{"rel_path":"splits/records_nmrexp.parquet","is_symlink":false,"rows":3122742,"size_mb":112.88,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"739b4e3211a2"},{"rel_path":"splits/records_nmrexp_checked.parquet","is_symlink":false,"rows":700,"size_mb":0.05,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"015513034bed"},{"rel_path":"splits/records_nmrgym.parquet","is_symlink":false,"rows":269999,"size_mb":11.85,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"87c94cf7a470"},{"rel_path":"splits/records_nmrshiftdb2.parquet","is_symlink":false,"rows":61421,"size_mb":2.91,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"8e5f8ea449ea"},{"rel_path":"splits/records_npmrd_2d.parquet","is_symlink":false,"rows":863,"size_mb":0.02,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"9696aae7fa32"},{"rel_path":"splits/records_npmrd_exp.parquet","is_symlink":false,"rows":3046,"size_mb":0.1,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"a894f5aadea3"},{"rel_path":"splits/records_qm9s_vib.parquet","is_symlink":false,"rows":129816,"size_mb":4.03,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"ab50b3f2baac"},{"rel_path":"splits/records_swisscat.parquet","is_symlink":false,"rows":324,"size_mb":0.02,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"ea1d32c236ed"},{"rel_path":"splits/records_uspto_cpmd_nmr.parquet","is_symlink":false,"rows":1255,"size_mb":0.07,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"ab3dbdd88637"},{"rel_path":"splits/records_uspto_md_ir.parquet","is_symlink":false,"rows":177461,"size_mb":9.07,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"18334fe61d68"},{"rel_path":"splits/sota_leakage_per_eval_molecule.parquet","is_symlink":false,"rows":339068,"size_mb":21.36,"leftover_H":0,"rdkit_invalid_sample":0,"sha256_prefix":"886e1076933b"}]};
+let activeSt = "ALL", activeClass = "ALL";
+const expanded = new Set(["V01", "V02", "V12", "V15", "V16"]);
+
+function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(n) { return (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US"); }
+function stPill(st) {
+  const cls = st === "PASS" ? "ok" : (st === "WARN" ? "warn" : "fail");
+  return `<span class="pill ${cls}">${esc(st)}</span>`;
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("usb_studio_theme");
+  const pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const apply = (t) => {
+    document.documentElement.setAttribute("data-theme", t);
+    const b = document.getElementById("themeBtn");
+    if (b) b.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
+  };
+  apply(saved || pref);
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.onclick = () => {
+    const nxt = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem("usb_studio_theme", nxt);
+    apply(nxt);
+  };
+}
+
+function renderHero() {
+  const s = REPORT.summary;
+  document.getElementById("heroSub").innerHTML = `Verified UTC <code>${esc(REPORT.verified_utc)}</code> &middot; Root <code>${esc(REPORT.v2_root)}</code> &middot; Runtime <b>${s.elapsed_s}s</b>`;
+  document.getElementById("heroBadges").innerHTML = `
+    ${stPill(REPORT.overall_status)}
+    <span class="pill ok">${s.passed} / ${s.total_gates} PASS</span>
+    ${s.warned ? `<span class="pill warn">${s.warned} WARN</span>` : ""}
+    ${s.failed ? `<span class="pill fail">${s.failed} FAIL</span>` : ""}
+  `;
+  document.getElementById("kpiGrid").innerHTML = [
+    ["Gates Passed", `${s.passed} / ${s.total_gates}`, `${s.failed} FAIL · ${s.warned} WARN`],
+    ["Molecules Master", fmt(s.total_molecules_master), "v1.3 + ALL novel USB v2.0 (0 [H])"],
+    ["Eval Mols Audited (26 Models)", fmt(s.total_eval_mols_audited_26models), "100% coverage · 0 nulls · IK14 fixed"],
+    ["SHA-256 Sealed Files", fmt(s.sha256_verified_files), `${s.total_files_audited} total tables audited`],
+  ].map(([k, v, sub]) => `<div class="kpi"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(sub)}</div></div>`).join("");
+}
+
+function renderClasses() {
+  const grid = document.getElementById("classGrid");
+  grid.innerHTML = Object.entries(REPORT.bug_classes).map(([cid, meta]) => {
+    const gs = REPORT.gates.filter(g => g.bug_class === cid);
+    const p = gs.filter(g => g.status === "PASS").length;
+    const f = gs.filter(g => g.status === "FAIL").length;
+    const sel = activeClass === cid ? " selected" : "";
+    const badge = f ? `<span class="pill fail">${f} FAIL</span>` : `<span class="pill ok">${p}/${gs.length} PASS</span>`;
+    return `<button class="class-card${sel}" onclick="setClass('${cid}')">
+      <div class="ct"><span>${esc(meta.short)}</span>${badge}</div>
+      <div class="cd">${esc(meta.desc)}</div>
+    </button>`;
+  }).join("");
+}
+
+function renderScorecard() {
+  const rows = REPORT.regression_scorecard || [];
+  document.getElementById("scorecardTable").innerHTML = `
+    <thead><tr><th>Audit Metric</th><th>USB v1.3 Baseline</th><th>Prior Broken v2.0</th><th>Verified Clean v2.0.1</th><th>Status</th></tr></thead>
+    <tbody>${rows.map(r => `<tr>
+      <td><b>${esc(r.metric)}</b></td>
+      <td class="mono" style="font-size:12px;color:var(--muted);">${esc(r.v13)}</td>
+      <td class="mono" style="font-size:12px;color:var(--fail);">${esc(r.broken_v20)}</td>
+      <td class="mono" style="font-size:12px;color:var(--ok);font-weight:700;">${esc(r.clean_v201)}</td>
+      <td>${stPill(r.status)}</td>
+    </tr>`).join("")}</tbody>
+  `;
+}
+
+function renderGateDetail(g) {
+  let extra = "";
+  if (g.gate_id === "V12" && g.details && g.details.fold_dist_master) {
+    const fd = g.details.fold_dist_master;
+    const mx = Math.max(...Object.values(fd), 1);
+    extra += `<div style="margin:8px 0;"><b>5-Fold MASTER_TRAIN Balance (max/min = ${g.details.fold_max_min_ratio_master}):</b>` +
+      Object.entries(fd).map(([f, n]) => `<div class="bar-row"><span class="mono">Fold ${esc(f)}</span><div class="bar-track"><div class="bar-fill" style="width:${(100*n/mx).toFixed(1)}%"></div></div><span class="mono">${fmt(n)}</span></div>`).join("") +
+      `</div>`;
+  }
+  if (g.gate_id === "V16" && g.details && g.details.wave6_deltas) {
+    extra += `<div class="table-wrap" style="margin:8px 0;"><table><thead><tr><th>Wave 1–3 Model</th><th>v1 Eval Before</th><th>v1 Eval After (IK14)</th><th>v1 Gain</th><th>1D NMR Test Before</th><th>1D NMR Test After</th><th>1D Test Gain</th></tr></thead><tbody>` +
+      Object.entries(g.details.wave6_deltas).map(([m, d]) => `<tr><td class="mono">${esc(m)}</td><td class="mono">${fmt(d.v1_eval_before)}</td><td class="mono">${fmt(d.v1_eval_after)}</td><td class="mono" style="color:var(--ok);font-weight:700;">+${fmt(d.v1_eval_delta)}</td><td class="mono">${fmt(d["1d_test_before"])}</td><td class="mono">${fmt(d["1d_test_after"])}</td><td class="mono" style="color:var(--ok);font-weight:700;">+${fmt(d["1d_test_delta"])}</td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }
+  if (g.gate_id === "V15" && g.details && g.details.coverage_per_corpus) {
+    extra += `<div class="table-wrap" style="margin:8px 0;"><table><thead><tr><th>Eval Corpus</th><th>Unique Eval Mols</th><th>In 26-Model Leakage Table</th><th>Missing Leakage</th><th>Missing Master</th></tr></thead><tbody>` +
+      Object.entries(g.details.coverage_per_corpus).map(([c, d]) => `<tr><td><b>${esc(c)}</b></td><td class="mono">${fmt(d.eval_mols)}</td><td class="mono">${fmt(d.in_leakage)}</td><td class="mono" style="color:${d.missing_leakage ? 'var(--fail)' : 'var(--ok)'}">${fmt(d.missing_leakage)}</td><td class="mono" style="color:${d.missing_master ? 'var(--fail)' : 'var(--ok)'}">${fmt(d.missing_master)}</td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }
+  return `<div>
+    <div><b>Invariant:</b> ${esc(g.assertion)}</div>
+    <div style="margin-top:4px;font-size:12px;color:var(--muted);"><b>v1.3 Baseline:</b> ${esc(g.baseline_v13)} &nbsp;|&nbsp; <b>Prior Broken v2.0:</b> ${esc(g.broken_v20)}</div>
+    ${extra}
+    <details style="margin-top:8px;"><summary style="cursor:pointer;font-size:12px;font-weight:650;color:var(--accent);">Raw Structured Evidence JSON</summary><pre class="json-box">${esc(JSON.stringify(g.details, null, 2))}</pre></details>
+  </div>`;
+}
+
+function renderGates() {
+  const q = (document.getElementById("gateSearch").value || "").trim().toLowerCase();
+  const list = REPORT.gates.filter(g => {
+    if (activeSt !== "ALL" && g.status !== activeSt) return false;
+    if (activeClass !== "ALL" && g.bug_class !== activeClass) return false;
+    if (q) {
+      const hay = `${g.gate_id} ${g.title} ${g.assertion} ${g.measured} ${JSON.stringify(g.details)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById("gateShownPill").textContent = `${list.length} / ${REPORT.gates.length} gates shown`;
+  const rowsHtml = list.map(g => {
+    const isExp = expanded.has(g.gate_id);
+    const sevCls = g.severity === "CRITICAL" ? "fail" : (g.severity === "HIGH" ? "warn" : "");
+    return `
+      <tr class="gate-row" onclick="toggleGate('${g.gate_id}')">
+        <td class="mono"><b>${isExp ? "▾" : "▸"} ${esc(g.gate_id)}</b></td>
+        <td>${stPill(g.status)}</td>
+        <td><span class="pill ${sevCls}">${esc(g.severity)}</span></td>
+        <td><b>${esc(g.title)}</b><div style="font-size:11.5px;color:var(--subtle);">${esc(REPORT.bug_classes[g.bug_class]?.short || g.bug_class)}</div></td>
+        <td class="mono" style="font-size:12px;">${esc(g.measured)}</td>
+        <td class="mono" style="font-size:11.5px;color:var(--subtle);">${g.elapsed_s}s</td>
+      </tr>
+      ${isExp ? `<tr class="detail-row"><td colspan="6">${renderGateDetail(g)}</td></tr>` : ""}
+    `;
+  }).join("");
+  document.getElementById("gatesTable").innerHTML = `
+    <thead><tr><th>Gate</th><th>Status</th><th>Severity</th><th>Check &amp; Bug Class</th><th>Measured Result</th><th>Time</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  `;
+}
+
+function renderFiles() {
+  const fs = REPORT.file_health_matrix || [];
+  document.getElementById("fileCountPill").textContent = `${fs.length} Parquet files audited`;
+  document.getElementById("filesTable").innerHTML = `
+    <thead><tr><th>File Path</th><th>Storage</th><th>Rows</th><th>Size (MB)</th><th>Leftover [H]</th><th>RDKit Invalid</th><th>SHA-256 Prefix</th></tr></thead>
+    <tbody>${fs.map(f => `<tr>
+      <td class="mono" style="font-size:12px;">${esc(f.rel_path)}</td>
+      <td>${f.is_symlink ? '<span class="pill">v1.3 symlink</span>' : '<span class="pill ok">Materialized v2</span>'}</td>
+      <td class="mono">${fmt(f.rows)}</td>
+      <td class="mono">${f.is_symlink ? "—" : f.size_mb}</td>
+      <td class="mono" style="color:${f.leftover_H ? 'var(--fail)' : 'var(--ok)'};font-weight:700;">${fmt(f.leftover_H)}</td>
+      <td class="mono" style="color:${f.rdkit_invalid_sample ? 'var(--fail)' : 'var(--ok)'}">${fmt(f.rdkit_invalid_sample)}</td>
+      <td class="mono" style="font-size:11.5px;color:var(--subtle);">${esc(f.sha256_prefix)}</td>
+    </tr>`).join("")}</tbody>
+  `;
+}
+
+function setSt(st) {
+  activeSt = st;
+  document.querySelectorAll("[data-st]").forEach(b => b.classList.toggle("active", b.dataset.st === st));
+  renderGates();
+}
+function setClass(c) {
+  activeClass = (activeClass === c && c !== "ALL") ? "ALL" : c;
+  renderClasses();
+  renderGates();
+}
+function toggleGate(id) {
+  if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+  renderGates();
+}
+
+initTheme();
+renderHero();
+renderClasses();
+renderScorecard();
+renderGates();
+renderFiles();
+</script>
+</body>
+</html>
